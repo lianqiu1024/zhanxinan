@@ -811,6 +811,23 @@ body.letter-open .deck-viewport{visibility:visible}
 .envelope:hover .wax,.envelope:focus-visible .wax{top:40%}
 .gate.opening .wax{top:20%}
 
+/* ============================================================
+   In-page 90° turn for phones whose browser will not rotate
+   ============================================================ */
+.rotate-toggle{display:none;position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:4500;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid rgba(228,190,132,.5);border-radius:999px;background:rgba(25,13,11,.84);color:#F5DFBD;font:500 14px/1 'DeckSans','PingFang SC','Microsoft YaHei',sans-serif;letter-spacing:.08em;box-shadow:0 10px 26px rgba(0,0,0,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.rotate-toggle .rot-ico{display:block;flex:none;color:#EFC98D;transition:transform .22s ease}
+.rotate-toggle[aria-pressed="true"]{background:rgba(110,28,23,.9);border-color:rgba(244,207,150,.66)}
+.rotate-toggle[aria-pressed="true"] .rot-ico{transform:rotate(-180deg)}
+.rotate-toggle:active{transform:scale(.97)}
+@media (orientation:portrait) and (max-width:900px){
+  body.letter-open .rotate-toggle{display:inline-flex}
+}
+html.force-landscape{background:#090504}
+html.force-landscape body{position:fixed;top:var(--rot-w,100vh);left:0;right:auto;bottom:auto;width:var(--rot-w,100vh);height:var(--rot-h,100vw);transform:rotate(-90deg);transform-origin:top left;overflow:hidden}
+html.force-landscape .deck-viewport{width:100%;height:100%}
+html.force-landscape .deck-controls{bottom:8px}
+html.force-landscape .rotate-toggle{top:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-top,0px))}
+
 </style>
 </head>
 <body>
@@ -1160,6 +1177,10 @@ body.letter-open .deck-viewport{visibility:visible}
     <span class="ctrl-progress" aria-hidden="true"><b id="progressFill"></b></span>
   </nav>
 </div>
+<button class="rotate-toggle" id="btnRotate" type="button" aria-pressed="false" aria-label="横屏观看：将画面逆时针旋转90度" title="横屏观看">
+  <svg class="rot-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M19.5 8.5A8.2 8.2 0 1 0 20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M19.8 3.8v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="rot-label" id="rotLabel">横屏观看</span>
+</button>
 <audio id="bgm" loop preload="none" src="assets/audio/river_flows_in_you.mp3"></audio>
 <script>
 /* ============================================================
@@ -1229,7 +1250,8 @@ body.letter-open .deck-viewport{visibility:visible}
     /* ---------- 固定 16:9 舞台缩放 ---------- */
     setupStage() {
       this.fitStage = () => {
-        const vw = window.innerWidth, vh = window.innerHeight;
+        const turned = document.documentElement.classList.contains('force-landscape');
+        const vw = turned ? window.innerHeight : window.innerWidth, vh = turned ? window.innerWidth : window.innerHeight;
         // 手机横屏/矮窗口：给底部控件留出一条带，避免控件压住页面下沿的落款
         const reserve = (vw <= 950 && vh <= 500) ? 64 : 0;
         const availH = Math.max(160, vh - reserve);
@@ -1658,7 +1680,8 @@ body.letter-open .deck-viewport{visibility:visible}
       }, { passive: true });
       this.viewport.addEventListener('touchend', e => {
         if (tsX === null || this.editing) return;
-        const tt = e.changedTouches[0]; const dx = tt.clientX - tsX, dy = tt.clientY - tsY;
+        const tt = e.changedTouches[0]; let dx = tt.clientX - tsX, dy = tt.clientY - tsY;
+        if (document.documentElement.classList.contains('force-landscape')) { const tx = -dy, ty = dx; dx = tx; dy = ty; }
         tsX = null; this.lastTouch = performance.now();
         if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) { if (dx < 0) this.next(); else this.prev(); }
       }, { passive: true });
@@ -1666,6 +1689,7 @@ body.letter-open .deck-viewport{visibility:visible}
       // 点击左右边缘翻页（编辑模式关闭）
       this.viewport.addEventListener('click', e => {
         if (this.editing) return;
+        if (document.documentElement.classList.contains('force-landscape')) return;
         if (performance.now() - this.lastTouch < 700) return;
         if (e.target.closest('.deck-controls,button,a,[contenteditable]')) return;
         const x = e.clientX / window.innerWidth;
@@ -1927,6 +1951,52 @@ body.letter-open .deck-viewport{visibility:visible}
     });
     if (hint) hint.addEventListener('click', openLetter);
 
+    // In-page 90° turn for phones whose browser will not auto-rotate.
+    // Only offered on narrow portrait screens, after the letter is open.
+    const rotBtn = document.getElementById('btnRotate');
+    const rotLabel = document.getElementById('rotLabel');
+    const root = document.documentElement;
+    const portraitPhone = window.matchMedia('(orientation: portrait) and (max-width: 900px)');
+    let turned = false;
+
+    const paintRotate = () => {
+      if (!rotBtn) return;
+      rotBtn.setAttribute('aria-pressed', String(turned));
+      rotBtn.setAttribute('aria-label', turned ? '恢复竖屏：将画面旋转回直立方向' : '横屏观看：将画面顺时针旋转90度');
+      rotBtn.setAttribute('title', turned ? '恢复竖屏' : '横屏观看');
+      if (rotLabel) rotLabel.textContent = turned ? '恢复竖屏' : '横屏观看';
+    };
+    const writeTurnSize = () => {
+      root.style.setProperty('--rot-w', window.innerHeight + 'px');
+      root.style.setProperty('--rot-h', window.innerWidth + 'px');
+    };
+    const setTurned = on => {
+      const next = !!on && portraitPhone.matches;
+      if (next === turned) return;
+      turned = next;
+      if (turned) {
+        writeTurnSize();
+        root.classList.add('force-landscape');
+        window.scrollTo(0, 0);
+      } else {
+        root.classList.remove('force-landscape');
+      }
+      paintRotate();
+      if (deck.fitStage) deck.fitStage();
+    };
+    if (rotBtn) {
+      rotBtn.addEventListener('click', e => { e.stopPropagation(); setTurned(!turned); });
+      const reflowTurn = () => {
+        if (!turned) return;
+        if (!portraitPhone.matches) { setTurned(false); return; }
+        writeTurnSize();
+        if (deck.fitStage) deck.fitStage();
+      };
+      window.addEventListener('resize', reflowTurn);
+      window.addEventListener('orientationchange', () => setTimeout(reflowTurn, 150));
+      paintRotate();
+    }
+
     // Don't let the envelope drift behind a reduced-motion preference.
     const mm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
     if (mm && mm.matches) {
@@ -1939,7 +2009,7 @@ body.letter-open .deck-viewport{visibility:visible}
     first.src = 'assets/img/cover_lantern_sea.jpg';
 
     // Expose a tiny debugging hook for the build's automated checks.
-    window.__letter = { open: openLetter, get opened() { return opened; }, audio };
+    window.__letter = { open: openLetter, get opened() { return opened; }, audio, get rotated() { return turned; }, rotate: setTurned };
   };
 
   const boot = () => {
