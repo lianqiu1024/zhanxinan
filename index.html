@@ -833,7 +833,7 @@ html.force-landscape .rotate-toggle{top:max(12px,env(safe-area-inset-left,0px));
 #s17 .s17-caption,#s18 .s18-credit{color:rgba(80,44,34,.78)}
 
 
-.slide img[data-srcset].is-loaded{opacity:1}
+.slide img[data-srcset].is-loaded{opacity:1!important}
 </style>
 </head>
 <body>
@@ -2032,6 +2032,7 @@ html.force-landscape .rotate-toggle{top:max(12px,env(safe-area-inset-left,0px));
 (function(){
   'use strict';
   var lazy=[].slice.call(document.querySelectorAll('img[data-srcset]'));
+  function show(img){ img.classList.add('is-loaded'); img.style.opacity='1'; }
   lazy.forEach(function(img){
     var p=img.parentElement;
     if(p && img.style.backgroundImage){
@@ -2043,9 +2044,10 @@ html.force-landscape .rotate-toggle{top:max(12px,env(safe-area-inset-left,0px));
   function load(img){
     if(img.dataset.loaded) return;
     img.dataset.loaded='1';
-    img.addEventListener('load',function(){img.classList.add('is-loaded');},{once:true});
+    img.addEventListener('load',function(){show(img);},{once:true});
     if(img.dataset.sizes) img.sizes=img.dataset.sizes;
     img.srcset=img.dataset.srcset; img.src=img.dataset.src;
+    if(img.complete && img.naturalWidth>0) show(img);
   }
   var slides=[].slice.call(document.querySelectorAll('.slide'));
   var last=[-1,-1];
