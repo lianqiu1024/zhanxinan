@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160E0D">
+<meta name="description" content="展信安：写给大伯和全家人的一封新春回信。读大伯《新年家书》《后记》有感。">
+<meta property="og:title" content="展信安 · 2027 新春家书">
+<meta property="og:description" content="纸短情长。这封回信，请您收下。">
+<link rel="preload" as="image" href="assets/img/cover_lantern_sea.jpg">
+<title>展信安 · 2027 新春家书</title>
+<style>
+/* ============================================================
+   固定舞台基础层 — viewport base
+   1920×1080 设计画布，等比缩放并居中于视口
+   ============================================================ */
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#090202}
+body{font-size:16px;line-height:1.5}
+.deck-viewport{position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#210a09 0%,#090202 75%)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:#120506}
+.deck-stage .slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none}
+.deck-stage .slide.active,.deck-stage .slide.visible{visibility:visible;opacity:1;pointer-events:auto}
+.deck-controls{position:fixed;left:50%;transform:translateX(-50%);z-index:1000}
+.deck-title{position:fixed}
+
+/* ============================================================
+   见字如面 — 读大伯家书有感 · 主题样式
+   设计画布 1920×1080；深朱砂漆红 × 鎏金 × 宣纸米白
+   ============================================================ */
+@font-face{font-family:'DeckSerif';src:url('assets/fonts/deck-serif-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'DeckSerif';src:url('assets/fonts/deck-serif-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'DeckSerif';src:url('assets/fonts/deck-serif-800.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'DeckBrush';src:url('assets/fonts/deck-brush-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'DeckSans';src:url('assets/fonts/deck-sans-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'DeckSans';src:url('assets/fonts/deck-sans-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+
+:root{
+  --paper:#F3E8D2; --ink:#2D1B16; --muted-ink:#654B3E;
+  --cinnabar:#A32620; --deep-cinnabar:#7E1716; --gold:#C79A57; --gold-bright:#F0CC8A; --ivory:#F8ECD4;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DeckSerif',serif;color:var(--ivory);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.deck-viewport{background:radial-gradient(ellipse at 50% 40%,#210a09 0%,#090202 75%)}
+.deck-stage{background:#120506}
+img{user-select:none;-webkit-user-drag:none}
+::selection{background:rgba(226,176,95,.35)}
+
+/* —— 固定舞台里的页面 —— */
+.scene{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50%}
+.slide{will-change:opacity}
+.slide.active{ z-index:3; }
+.slide.leaving{visibility:visible!important;opacity:1!important;pointer-events:none!important;z-index:1}
+.slide.dark{background:#1B0607;color:var(--ivory)}
+.slide.paper{background:#F3E8D2;color:var(--ink)}
+.slide.dark .scene{background:
+  radial-gradient(ellipse at 18% 8%,rgba(142,29,23,.46) 0%,rgba(142,29,23,0) 48%),
+  radial-gradient(ellipse at 88% 92%,rgba(116,27,17,.4) 0%,rgba(116,27,17,0) 55%),
+  linear-gradient(135deg,#26090A 0%,#3C0D0E 50%,#1B0607 100%);}
+.slide.paper .scene{background:
+  radial-gradient(ellipse at 82% 6%,rgba(255,246,220,.95) 0%,rgba(255,246,220,0) 46%),
+  radial-gradient(ellipse at 8% 96%,rgba(166,42,32,.10) 0%,rgba(166,42,32,0) 52%),
+  linear-gradient(122deg,#F8F0E1 0%,#F2E7D2 54%,#EADBC1 100%);}
+.slide::before{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;opacity:.33;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .31 0 0 0 0 .21 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;}
+.slide.dark::before{opacity:.16;mix-blend-mode:screen;filter:grayscale(1)}
+.slide.paper .scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 48%,rgba(80,38,20,.16) 100%);}
+.slide.dark .scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 46%,rgba(6,1,1,.55) 100%);}
+
+/* —— 细线画框与小装饰 —— */
+.frame{position:absolute;inset:36px;z-index:14;pointer-events:none;border:1px solid rgba(231,197,140,.22);color:rgba(235,203,150,.64)}
+.paper .frame{border-color:rgba(130,44,34,.22);color:rgba(150,36,29,.70)}
+.frame i{position:absolute;width:64px;height:64px;border:0 solid currentColor}
+.frame i.tl{left:-1px;top:-1px;border-left-width:3px;border-top-width:3px}
+.frame i.tr{right:-1px;top:-1px;border-right-width:3px;border-top-width:3px}
+.frame i.bl{left:-1px;bottom:-1px;border-left-width:3px;border-bottom-width:3px}
+.frame i.br{right:-1px;bottom:-1px;border-right-width:3px;border-bottom-width:3px}
+
+.kicker{position:absolute;left:146px;top:78px;z-index:20;display:flex;align-items:center;gap:15px;font:500 22px/1 'DeckSans';letter-spacing:.23em;color:#D9AD70;white-space:nowrap}
+.kicker i{display:block;width:11px;height:11px;background:#E0B171;transform:rotate(45deg);box-shadow:0 0 14px rgba(226,173,94,.55)}
+.paper .kicker{color:#8A3428}
+.paper .kicker i{background:#A32620;box-shadow:none}
+.kicker.gold{color:#EBCA92}
+.kicker.cinnabar{color:#A32620}
+.page-no{position:absolute;right:92px;bottom:58px;z-index:20;font:500 21px/1 'DeckSans';letter-spacing:.16em;color:rgba(245,222,180,.62);white-space:nowrap}
+.page-no span{opacity:.55;font-weight:400}
+.paper .page-no{color:rgba(68,34,25,.60)}
+.foot-mark{position:absolute;left:96px;bottom:56px;z-index:20;font:400 20px/1 'DeckSans';letter-spacing:.28em;color:rgba(245,222,180,.56)}
+.paper .foot-mark{color:rgba(95,52,38,.55)}
+
+/* —— 文字系统 —— */
+.essay{position:absolute;z-index:6}
+.tblock{text-align:justify;text-justify:inter-ideograph;line-break:strict;overflow-wrap:break-word;word-break:normal}
+.tblock + .tblock{margin-top:.34em}
+.hl{color:#F1CA86;font-weight:600}
+.hl-2{color:#F9DFAD;font-weight:600}
+.paper .hl{color:#A32620;font-weight:600}
+.paper .hl-2{color:#8E5A20;font-weight:600}
+.hl-red{color:#A32620;font-weight:600}
+.hl-red-2{color:#7E1716;font-weight:600}
+.glow-text{text-shadow:0 0 26px rgba(246,198,113,.42),0 8px 30px rgba(0,0,0,.32)}
+.brush-title{font-family:'DeckBrush','DeckSerif';font-weight:400;line-height:1.02;letter-spacing:.025em;display:flex;z-index:6}
+.brush-title .ch,.brush-block .ch,.cover-title .ch{display:inline-block;will-change:transform,opacity,filter}
+.brush-block{display:block}
+.brush-line{display:block;white-space:nowrap}
+.brush-block .ch{font-family:'DeckBrush','DeckSerif';font-weight:400;line-height:1.12}
+.gold-gradient .ch{background:linear-gradient(180deg,#FFF4D2 0%,#F4D18B 45%,#D49A53 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.seal-wrap{position:absolute;z-index:18}
+.seal{display:flex;align-items:center;justify-content:center;text-align:center;background:#A32620;color:#FFF0D3;font-family:'DeckSerif';font-weight:600;border:2px solid rgba(255,233,190,.78);box-shadow:inset 0 0 0 4px rgba(255,228,170,.26),0 10px 24px rgba(0,0,0,.25);border-radius:6px;transform:rotate(-5deg);line-height:1.18;letter-spacing:.08em}
+.dark .seal{background:linear-gradient(145deg,#B62721,#8C1816);box-shadow:inset 0 0 0 4px rgba(255,228,170,.24),0 12px 28px rgba(0,0,0,.35)}
+
+/* —— 图片与遮罩 —— */
+.bgfill{position:absolute;inset:0;overflow:hidden;z-index:0}
+.bgfill img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%;max-width:none}
+.photo{position:absolute;overflow:hidden;z-index:2;background:#2A0B0B;transform-origin:50% 50%}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%;max-width:none}
+.photo::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,236,205,.42);pointer-events:none;z-index:2}
+.photo.arch{border-radius:250px 250px 12px 12px;box-shadow:0 28px 60px rgba(70,25,15,.24)}
+.photo.arch::after{border-radius:234px 234px 6px 6px}
+.photo.framed{box-shadow:0 26px 70px rgba(0,0,0,.42)}
+.photo.glow-warm{box-shadow:0 24px 70px rgba(108,28,12,.42),0 0 0 1px rgba(236,200,144,.3)}
+.overlay{position:absolute;inset:0;z-index:3;pointer-events:none}
+.dust{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
+.dust i{position:absolute;display:block;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8df 0%,#f1c77d 42%,rgba(238,178,90,0) 72%)}
+
+/* ============================================================
+   01 封面
+   ============================================================ */
+.cover .bgfill img{object-position:50% 48%}
+.cover-shade{background:
+  linear-gradient(90deg,rgba(21,5,6,.95) 0%,rgba(21,5,6,.84) 30%,rgba(21,5,6,.38) 58%,rgba(21,5,6,.16) 100%),
+  linear-gradient(180deg,rgba(18,4,5,.58) 0%,rgba(18,4,5,0) 28%,rgba(18,4,5,.12) 62%,rgba(18,4,5,.72) 100%)}
+.cover-top{position:absolute;left:150px;top:122px;z-index:16;font:500 25px/1 'DeckSans';letter-spacing:.32em;color:#E7C58F}
+.cover-top b{font-weight:500;color:#F8E6C5}
+.cover-orn{position:absolute;left:152px;top:176px;width:104px;height:2px;background:linear-gradient(90deg,#F0CA87,rgba(240,202,135,0));z-index:16;transform-origin:left center}
+.cover-pre{position:absolute;left:154px;top:228px;z-index:16;font:400 32px/1.3 'DeckSerif';letter-spacing:.38em;color:#F0D29B}
+.cover-title{position:absolute;left:120px;top:288px;z-index:16;display:flex;font-family:'DeckBrush','DeckSerif';font-weight:400;font-size:270px;line-height:1.05;letter-spacing:6px;white-space:nowrap}
+.cover-title .ch{padding:0 .015em;background:linear-gradient(180deg,#FFF6DC 0%,#F7DB9D 40%,#DEAA60 78%,#BB7B3B 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 16px 36px rgba(0,0,0,.42))}
+.cover-rule{position:absolute;left:160px;top:700px;width:430px;height:2px;z-index:16;background:linear-gradient(90deg,#F5D697,rgba(245,214,151,0));transform-origin:left center}
+.cover-sub{position:absolute;left:158px;top:732px;z-index:16;font:400 41px/1.5 'DeckSerif';letter-spacing:.07em;color:#FBF0DA;text-shadow:0 4px 22px rgba(0,0,0,.45)}
+.cover-meta{position:absolute;left:160px;top:824px;z-index:16;font:500 24px/1 'DeckSans';letter-spacing:.24em;color:#E4BD82}
+.cover-meta em{font-style:normal;opacity:.55;margin:0 .55em}
+.cover-seal{right:126px;top:124px}
+.cover-seal .seal{width:112px;height:112px;font-size:42px;transform:rotate(4deg);writing-mode:vertical-rl;letter-spacing:.12em}
+.cover-credit{position:absolute;left:154px;bottom:62px;z-index:16;font:400 19px/1 'DeckSans';letter-spacing:.15em;color:rgba(246,225,190,.48)}
+
+/* ============================================================
+   02 缘起
+   ============================================================ */
+.s2-photo{left:1270px;top:0;width:650px;height:1080px}
+.s2-photo::after{display:none}
+.s2-shade{background:
+  linear-gradient(90deg,#26090A 0%,rgba(38,9,10,.96) 18%,rgba(38,9,10,.58) 33%,rgba(38,9,10,0) 52%),
+  linear-gradient(180deg,rgba(20,5,5,.48) 0%,rgba(20,5,5,0) 24%,rgba(20,5,5,0) 70%,rgba(20,5,5,.55) 100%)}
+.s2-glow{position:absolute;left:80px;top:160px;width:980px;height:700px;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 35% 45%,rgba(172,48,28,.30) 0%,rgba(172,48,28,0) 68%)}
+.s2-copy{left:144px;top:236px;width:1040px}
+.s2-copy .tblock{font-size:63px;line-height:1.86;letter-spacing:.025em;color:#FAEED8;font-weight:400;text-align:left}
+.s2-rule{position:absolute;left:148px;top:852px;width:118px;height:3px;z-index:8;background:linear-gradient(90deg,#E2B574,rgba(226,181,116,0));transform-origin:left center}
+.s2-tag{position:absolute;left:146px;top:878px;z-index:8;font:400 28px/1.5 'DeckSerif';letter-spacing:.16em;color:#D9B47F}
+.s2-seal{left:1070px;top:766px}
+.s2-seal .seal{width:108px;height:108px;font-size:39px;transform:rotate(-6deg);writing-mode:vertical-rl}
+
+/* ============================================================
+   03 灯下
+   ============================================================ */
+.s3-photo{left:1278px;top:128px;width:528px;height:824px}
+.s3-photo img{object-position:50% 58%}
+.s3-photo-outline{position:absolute;left:1304px;top:154px;width:528px;height:824px;z-index:1;border:1px solid rgba(150,42,33,.36);border-radius:250px 250px 12px 12px;pointer-events:none}
+.s3-copy{left:146px;top:142px;width:1028px}
+.s3-title{position:absolute;bottom:auto;left:138px;top:128px;font-size:132px;color:#9B211C;text-shadow:0 6px 0 rgba(160,48,35,.06)}
+.s3-body{position:absolute;left:146px;top:332px;width:1030px}
+.s3-body .tblock{font-size:46px;line-height:1.84;color:#2D1B16;letter-spacing:.015em}
+.s3-body .tblock + .tblock{margin-top:.30em}
+.s3-seal{left:1190px;top:862px}
+.s3-seal .seal{width:100px;height:100px;font-size:36px;transform:rotate(5deg);writing-mode:vertical-rl}
+.s3-caption{position:absolute;left:1320px;top:976px;z-index:9;font:400 24px/1 'DeckSans';letter-spacing:.28em;color:rgba(80,44,34,.58)}
+
+/* ============================================================
+   04 昏灯
+   ============================================================ */
+.s4-glow{position:absolute;left:1020px;top:80px;width:940px;height:940px;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,194,97,.32) 0%,rgba(238,136,54,.13) 32%,rgba(200,84,32,0) 68%);filter:blur(8px)}
+.s4-lamp{position:absolute;right:92px;top:82px;z-index:2;font-family:'DeckBrush';font-size:690px;line-height:1;color:rgba(241,191,111,.08);-webkit-text-stroke:1.5px rgba(241,191,111,.16);pointer-events:none;user-select:none}
+.s4-copy{left:144px;top:206px;width:1110px}
+.s4-b1{font-size:49px;line-height:1.9;color:#F6E8D0;letter-spacing:.015em}
+.s4-b2{margin-top:38px;font-size:56px;line-height:1.72;color:#F4D292;font-weight:600;letter-spacing:.035em;text-shadow:0 0 30px rgba(238,181,98,.20)}
+.s4-rule{position:absolute;left:102px;top:212px;width:3px;height:548px;z-index:5;background:linear-gradient(180deg,rgba(235,190,118,.75),rgba(235,190,118,.08));transform-origin:top center}
+.s4-seal{left:1078px;top:838px}
+.s4-seal .seal{width:104px;height:104px;font-size:37px;writing-mode:vertical-rl;transform:rotate(4deg)}
+
+/* ============================================================
+   05 喜事的来处
+   ============================================================ */
+.s5-photo{left:0;top:0;width:800px;height:1080px;clip-path:polygon(0 0,100% 0,91% 100%,0 100%);border-radius:0;box-shadow:none}
+.s5-photo::after{display:none}
+.s5-photo img{object-position:46% 50%}
+#s05 .kicker{left:900px}
+.s5-shade{background:linear-gradient(90deg,rgba(27,8,5,.24) 0%,rgba(27,8,5,0) 35%,rgba(27,8,5,0) 78%,rgba(27,8,5,.2) 100%),linear-gradient(180deg,rgba(20,6,4,.25),rgba(20,6,4,0) 30%,rgba(20,6,4,0) 70%,rgba(20,6,4,.38))}
+.s5-edge{position:absolute;left:756px;top:0;width:2px;height:1080px;z-index:4;background:linear-gradient(180deg,rgba(199,154,87,0),rgba(247,216,160,.8) 30%,rgba(247,216,160,.8) 70%,rgba(199,154,87,0));transform:rotate(5.1deg);transform-origin:top center}
+.s5-copy{left:900px;top:154px;width:900px}
+.s5-title{font-size:86px;color:#9B211C}
+.s5-body{position:absolute;left:900px;top:328px;width:900px}
+.s5-body .tblock{font-size:45px;line-height:1.82;letter-spacing:.008em}
+.s5-body .tblock + .tblock{margin-top:.36em}
+.s5-seal{left:1660px;top:870px}
+.s5-seal .seal{width:94px;height:94px;font-size:34px;writing-mode:vertical-rl;transform:rotate(6deg)}
+.s5-credit{position:absolute;left:58px;bottom:62px;z-index:10;font:400 19px/1 'DeckSans';letter-spacing:.2em;color:rgba(255,239,214,.72)}
+
+/* ============================================================
+   06 天道酬勤
+   ============================================================ */
+.s6-bg{background:
+  radial-gradient(ellipse at 76% 45%,rgba(224,137,54,.20) 0%,rgba(224,137,54,0) 48%),
+  radial-gradient(ellipse at 10% 8%,rgba(154,32,25,.52) 0%,rgba(154,32,25,0) 55%),
+  linear-gradient(118deg,#3A0B0C 0%,#641212 50%,#2B0708 100%)!important}
+.s6-watermark{position:absolute;left:1400px;top:60px;z-index:1;font-family:'DeckBrush';font-size:520px;line-height:1;color:rgba(243,205,144,.05);pointer-events:none;user-select:none}
+.s6-photo{left:1112px;top:174px;width:662px;height:744px}
+.s6-photo img{object-position:49% 50%}
+.s6-photo-back{position:absolute;left:1142px;top:204px;width:662px;height:744px;z-index:1;border:1px solid rgba(239,202,144,.52);pointer-events:none}
+.s6-copy{left:144px;top:204px;width:920px}
+.s6-title{font-size:92px;margin-left:-8px;line-height:1.04;color:#F0CD8D}
+.s6-body{position:absolute;left:146px;top:356px;width:912px}
+.s6-body .tblock{font-size:45.5px;line-height:1.82;color:#F6E7CE;letter-spacing:.012em}
+.s6-body .tblock + .tblock{margin-top:.34em}
+.s6-rule{position:absolute;left:148px;top:872px;width:180px;height:2px;z-index:8;background:linear-gradient(90deg,#E7BD7B,rgba(231,189,123,0));transform-origin:left center}
+.s6-seal{left:1024px;top:828px}
+.s6-seal .seal{width:108px;height:108px;font-size:38px;writing-mode:vertical-rl;transform:rotate(-4deg)}
+
+/* ============================================================
+   07 四愿
+   ============================================================ */
+.s7-lattice{position:absolute;right:-60px;top:-80px;width:720px;height:720px;z-index:1;opacity:.20;pointer-events:none;
+  background:
+    repeating-linear-gradient(45deg,transparent 0 42px,rgba(150,42,33,.28) 42px 44px,transparent 44px 86px),
+    repeating-linear-gradient(-45deg,transparent 0 42px,rgba(150,42,33,.22) 42px 44px,transparent 44px 86px);
+  -webkit-mask-image:radial-gradient(circle at 52% 48%,#000 0%,rgba(0,0,0,.55) 38%,transparent 72%);
+  mask-image:radial-gradient(circle at 52% 48%,#000 0%,rgba(0,0,0,.55) 38%,transparent 72%);border-radius:50%}
+.s7-title{position:absolute;left:112px;top:166px;z-index:8;display:flex;flex-direction:column;align-items:flex-start;font-family:'DeckBrush';font-size:206px;line-height:1.01;color:#A32620;letter-spacing:.01em;text-shadow:2px 4px 0 rgba(133,35,28,.08)}
+.s7-seal-vertical{left:128px;top:640px}
+.s7-seal-vertical .seal{width:118px;height:192px;font-size:39px;writing-mode:vertical-rl;letter-spacing:.12em;writing-orientation:upright;background:linear-gradient(145deg,#AE2A23,#851714);transform:rotate(-2deg)}
+.s7-vertical-rule{position:absolute;left:132px;top:858px;width:2px;height:56px;z-index:8;background:linear-gradient(180deg,rgba(163,38,32,.55),rgba(163,38,32,0))}
+.s7-copy{left:554px;top:156px;width:1220px}
+.s7-body .tblock{font-size:55px;line-height:1.96;letter-spacing:.02em;color:#2D1B16}
+.s7-body .tblock + .tblock{margin-top:.1em}
+.s7-wishes{position:absolute;left:582px;top:806px;z-index:10;display:flex;gap:32px;align-items:center}
+.s7-wish{position:relative;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 44px/1 'DeckSerif';color:#A32620;border:2px solid #A32620;background:rgba(255,248,230,.45);box-shadow:inset 0 0 0 4px rgba(163,38,32,.10)}
+.s7-wish::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(163,38,32,.35)}
+.s7-wish-sep{width:52px;height:1px;background:linear-gradient(90deg,rgba(163,38,32,.05),rgba(163,38,32,.45),rgba(163,38,32,.05))}
+.s7-foot{position:absolute;left:584px;top:922px;z-index:8;font:400 25px/1 'DeckSans';letter-spacing:.33em;color:rgba(110,61,39,.58)}
+
+/* ============================================================
+   08 少者进德
+   ============================================================ */
+.s8-photo{left:0;top:0;width:764px;height:1080px;box-shadow:none}
+.s8-photo::after{display:none}
+.s8-photo img{object-position:47% 56%}
+.s8-shade{background:
+  linear-gradient(90deg,rgba(26,7,6,.48) 0%,rgba(26,7,6,.08) 30%,rgba(26,7,6,.16) 55%,rgba(26,7,6,.92) 91%,#26090A 100%),
+  linear-gradient(180deg,rgba(20,5,5,.25),rgba(20,5,5,0) 30%,rgba(20,5,5,.18) 78%,rgba(20,5,5,.5) 100%)}
+.s8-glow{position:absolute;left:770px;top:40px;width:1080px;height:900px;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 35% 45%,rgba(196,112,50,.20) 0%,rgba(196,112,50,0) 66%)}
+.s8-copy{left:842px;top:134px;width:950px}
+.s8-title{font-size:86px;line-height:1.08;color:#F0CC8A}
+.s8-body{position:absolute;left:840px;top:272px;width:976px}
+.s8-body .tblock{font-size:42px;line-height:1.8;color:#F6E8D1;letter-spacing:.008em;text-align:justify}
+.s8-body .tblock + .tblock{margin-top:.30em}
+.s8-body .tblock.s8-last{font-size:49px;line-height:1.72;font-weight:600;color:#F3D08F;letter-spacing:.02em}
+.s8-caption{position:absolute;left:56px;bottom:64px;z-index:12;font:400 21px/1 'DeckSans';letter-spacing:.24em;color:rgba(255,236,206,.8)}
+.s8-seal{left:1690px;top:836px}
+.s8-seal .seal{width:94px;height:94px;font-size:34px;writing-mode:vertical-rl;transform:rotate(5deg)}
+
+/* ============================================================
+   09 既有根，也敢往前走
+   ============================================================ */
+.s9-bg{background:
+  radial-gradient(circle at 79% 45%,rgba(243,188,101,.24) 0%,rgba(243,188,101,0) 31%),
+  radial-gradient(ellipse at 12% 92%,rgba(24,4,5,.65) 0%,rgba(24,4,5,0) 50%),
+  linear-gradient(116deg,#3B0A0C 0%,#7A1416 52%,#3A080B 100%)!important}
+.s9-copy{left:146px;top:208px;width:1140px}
+.s9-b1{font-size:51px;line-height:1.82;color:#F6E5CA;letter-spacing:.02em}
+.s9-b2{margin-top:32px;font-size:86px;line-height:1.5;color:#F4CF8B;font-weight:600;letter-spacing:.03em;text-shadow:0 0 34px rgba(240,183,95,.25)}
+.s9-rule{position:absolute;left:148px;top:852px;width:520px;height:1px;z-index:8;background:linear-gradient(90deg,rgba(239,203,144,.7),rgba(239,203,144,0));transform-origin:left center}
+.s9-quote{position:absolute;left:146px;top:140px;z-index:6;font-family:'DeckSerif';font-weight:800;font-size:150px;line-height:1;color:rgba(243,205,144,.22);pointer-events:none}
+.s9-medallion{position:absolute;left:1418px;top:322px;width:392px;height:392px;z-index:8}
+.s9-ring{position:absolute;border-radius:50%;border:1px solid rgba(238,196,128,.44)}
+.s9-ring.r1{inset:0}
+.s9-ring.r2{inset:27px;border-color:rgba(238,196,128,.24)}
+.s9-ring.r3{inset:62px;border-color:rgba(238,196,128,.18)}
+.s9-orbit{position:absolute;inset:0;border-radius:50%}
+.s9-orbit i{position:absolute;display:block;border-radius:50%;background:#F6D899;box-shadow:0 0 16px rgba(246,213,153,.8)}
+.s9-orbit i:nth-child(1){left:50%;top:-5px;width:10px;height:10px}
+.s9-orbit i:nth-child(2){right:22px;bottom:73px;width:7px;height:7px;opacity:.75}
+.s9-orbit i:nth-child(3){left:42px;top:83px;width:6px;height:6px;opacity:.55}
+.s9-core{position:absolute;left:50%;top:50%;width:214px;height:214px;margin-left:-107px;margin-top:-107px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 34% 28%,#CC3A2C 0%,#A72823 52%,#7B1415 100%);border:2px solid rgba(255,221,161,.75);box-shadow:inset 0 0 0 8px rgba(255,225,170,.16),0 18px 44px rgba(0,0,0,.30)}
+.s9-core span{font-family:'DeckBrush';font-size:142px;line-height:1;color:#F6D694;text-shadow:0 4px 12px rgba(0,0,0,.25)}
+.s9-tag{position:absolute;left:1454px;top:742px;width:320px;z-index:8;text-align:center;font:500 25px/1 'DeckSans';letter-spacing:.30em;color:rgba(247,215,162,.80)}
+.s9-seal{left:1058px;top:820px}
+.s9-seal .seal{width:94px;height:94px;font-size:33px;writing-mode:vertical-rl;transform:rotate(4deg)}
+
+/* ============================================================
+   10 后记
+   ============================================================ */
+.s10-postmark{position:absolute;left:1518px;top:144px;width:270px;height:270px;z-index:4;border-radius:50%;border:2px solid rgba(154,42,33,.30);display:flex;align-items:center;justify-content:center;color:rgba(154,42,33,.34);pointer-events:none}
+.s10-postmark::before{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid rgba(154,42,33,.32)}
+.s10-postmark .pm{font-family:'DeckBrush';font-size:136px;line-height:1;transform:rotate(-9deg)}
+.s10-postmark small{position:absolute;bottom:34px;left:0;right:0;text-align:center;font:500 16px/1 'DeckSans';letter-spacing:.32em;color:rgba(154,42,33,.46)}
+.s10-title{position:absolute;left:132px;top:129px;z-index:8;font-size:130px;color:#9B211C}
+.s10-sub{position:absolute;left:154px;top:274px;z-index:8;font:500 27px/1 'DeckSans';letter-spacing:.28em;color:#996436}
+.s10-body{position:absolute;left:152px;top:350px;width:1320px}
+.s10-body .tblock{font-size:46px;line-height:1.88;color:#2D1B16;letter-spacing:.015em}
+.s10-body .tblock + .tblock{margin-top:.36em}
+.s10-body .tblock.s10-last{font-size:53px;line-height:1.78;font-weight:600;color:#8C1C19;letter-spacing:.02em}
+.s10-seal{left:1488px;top:770px}
+.s10-seal .seal{width:104px;height:188px;font-size:36px;writing-mode:vertical-rl;letter-spacing:.1em;transform:rotate(4deg)}
+.s10-underline{position:absolute;left:154px;top:838px;width:520px;height:1px;z-index:8;background:linear-gradient(90deg,rgba(163,38,32,.40),rgba(163,38,32,0));transform-origin:left center}
+
+/* ============================================================
+   11 真的读进去了
+   ============================================================ */
+.s11-watermark{position:absolute;left:-50px;top:366px;z-index:1;font-family:'DeckBrush';font-size:660px;line-height:1;color:rgba(241,191,111,.055);pointer-events:none;user-select:none}
+.s11-photo{left:1300px;top:0;width:620px;height:1080px;box-shadow:none}
+.s11-photo::after{display:none}
+.s11-photo img{object-position:47% 50%}
+.s11-shade{background:
+  linear-gradient(90deg,#2C080A 0%,rgba(44,8,10,.96) 11%,rgba(44,8,10,.68) 21%,rgba(44,8,10,.10) 34%,rgba(44,8,10,0) 50%),
+  linear-gradient(180deg,rgba(22,5,6,.42) 0%,rgba(22,5,6,.02) 28%,rgba(22,5,6,.05) 66%,rgba(22,5,6,.6) 100%)}
+.s11-glow{position:absolute;left:100px;top:160px;width:980px;height:760px;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 40% 50%,rgba(170,48,28,.27) 0%,rgba(170,48,28,0) 68%)}
+.s11-copy{left:144px;top:168px;width:1100px}
+.s11-b1{font-size:45px;line-height:1.86;color:#F5E7CF;letter-spacing:.008em}
+.s11-b2{margin-top:40px;font-size:68px;line-height:1.56;font-weight:600;color:#F2CD8A;letter-spacing:.035em;text-shadow:0 0 32px rgba(239,183,100,.23)}
+.s11-b2 .hl{color:#F6D999;font-weight:600}
+.s11-rule{position:absolute;left:148px;top:112px;width:96px;height:3px;z-index:8;background:#E1B579;transform-origin:left center}
+.s11-seal{left:1016px;top:798px}
+.s11-seal .seal{width:112px;height:112px;font-size:41px;transform:rotate(-5deg);writing-mode:vertical-rl}
+.s11-caption{position:absolute;left:1338px;bottom:60px;z-index:12;font:400 20px/1 'DeckSans';letter-spacing:.22em;color:rgba(255,235,204,.72)}
+
+/* ============================================================
+   12 最好的礼物
+   ============================================================ */
+.s12-photo{left:0;top:0;width:800px;height:1080px;clip-path:polygon(0 0,100% 0,93% 100%,0 100%);box-shadow:none}
+.s12-photo::after{display:none}
+.s12-photo img{object-position:41% 50%}
+.s12-shade{background:linear-gradient(90deg,rgba(25,7,4,.26) 0%,rgba(25,7,4,0) 33%,rgba(25,7,4,0) 76%,rgba(25,7,4,.24) 100%),linear-gradient(180deg,rgba(20,5,4,.2),rgba(20,5,4,0) 28%,rgba(20,5,4,0) 72%,rgba(20,5,4,.38))}
+.s12-edge{position:absolute;left:760px;top:0;width:2px;height:1080px;z-index:4;background:linear-gradient(180deg,rgba(199,154,87,0),rgba(247,216,160,.8) 30%,rgba(247,216,160,.8) 70%,rgba(199,154,87,0));transform:rotate(5.1deg);transform-origin:top center}
+.s12-copy{left:888px;top:140px;width:892px}
+.s12-title{font-size:84px;color:#9B211C;line-height:1.05}
+.s12-body{position:absolute;left:888px;top:278px;width:892px}
+.s12-body .tblock{font-size:44px;line-height:1.8;color:#2D1B16;letter-spacing:.006em}
+.s12-body .tblock + .tblock{margin-top:.28em}
+.s12-body .tblock.s12-quote{font-size:41px;line-height:1.76;color:#533A2D;padding-left:24px;border-left:3px solid rgba(163,38,32,.54);margin-bottom:22px}
+.s12-body .tblock.s12-strong{font-size:54px;line-height:1.6;font-weight:600;color:#8E1E1A;letter-spacing:.03em}
+.s12-seal{left:1620px;top:864px}
+.s12-seal .seal{width:94px;height:94px;font-size:34px;writing-mode:vertical-rl;transform:rotate(5deg)}
+.s12-credit{position:absolute;left:58px;bottom:62px;z-index:12;font:400 19px/1 'DeckSans';letter-spacing:.2em;color:rgba(255,239,214,.76)}
+
+/* ============================================================
+   13 哪里只是几句闲话
+   ============================================================ */
+.s13-bg{background:
+  radial-gradient(ellipse at 80% 45%,rgba(204,96,38,.30) 0%,rgba(204,96,38,0) 44%),
+  radial-gradient(ellipse at 10% 6%,rgba(146,27,23,.48) 0%,rgba(146,27,23,0) 46%),
+  linear-gradient(118deg,#2B0809 0%,#5A0E11 50%,#200506 100%)!important}
+.s13-photo{left:1368px;top:128px;width:428px;height:806px;border-radius:214px 214px 14px 14px;background:#F6EAD3;box-shadow:0 26px 70px rgba(0,0,0,.46),0 0 0 1px rgba(240,202,142,.55)}
+.s13-photo::after{border-radius:198px 198px 6px 6px;border-color:rgba(150,42,33,.38)}
+.s13-photo img{object-position:50% 44%}
+.s13-halo{position:absolute;left:1272px;top:38px;width:620px;height:920px;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(251,201,116,.31) 0%,rgba(251,201,116,0) 62%)}
+.s13-copy{left:146px;top:214px;width:1110px}
+.s13-b1{font-size:58px;line-height:1.86;color:#F6E7CE;letter-spacing:.025em;font-weight:400;text-align:left}
+.s13-b2{margin-top:32px;font-size:128px;line-height:1.3;white-space:nowrap}
+.s13-b2 .ch{background:linear-gradient(180deg,#FFF2CF 0%,#F3D18B 44%,#D39A54 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 26px rgba(240,180,92,.25))}
+.s13-seal{left:1050px;top:842px}
+.s13-seal .seal{width:98px;height:98px;font-size:35px;writing-mode:vertical-rl;transform:rotate(-4deg)}
+
+/* ============================================================
+   14 家风
+   ============================================================ */
+.s14-lattice{position:absolute;left:-120px;top:-130px;width:800px;height:800px;z-index:1;opacity:.15;pointer-events:none;
+  background:
+    repeating-linear-gradient(45deg,transparent 0 46px,rgba(150,42,33,.30) 46px 48px,transparent 48px 94px),
+    repeating-linear-gradient(-45deg,transparent 0 46px,rgba(150,42,33,.24) 46px 48px,transparent 48px 94px);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0%,rgba(0,0,0,.4) 42%,transparent 72%);
+  mask-image:radial-gradient(circle at 50% 50%,#000 0%,rgba(0,0,0,.4) 42%,transparent 72%);border-radius:50%}
+.s14-title{position:absolute;left:136px;top:126px;z-index:8;font-size:124px;color:#9B211C;line-height:1.02}
+.s14-orbit{position:absolute;left:418px;top:152px;width:78px;height:78px;z-index:8;border-radius:50%;border:1px solid rgba(163,38,32,.35);display:flex;align-items:center;justify-content:center}
+.s14-orbit::before{content:"";width:7px;height:7px;background:#A32620;border-radius:50%}
+.s14-orbit::after{content:"";position:absolute;inset:12px;border-radius:50%;border:1px dashed rgba(163,38,32,.32)}
+.s14-essay{position:absolute;inset:0;z-index:8}
+.s14-intro{position:absolute;left:150px;top:272px;width:1620px;font-size:43px;line-height:1.8;color:#2D1B16;letter-spacing:.012em;text-align:left}
+.s14-grid{position:absolute;left:150px;top:388px;width:1620px;display:grid;grid-template-columns:490px 470px 584px;gap:38px;align-items:stretch}
+.s14-card{position:relative;border-top:2px solid rgba(163,38,32,.62);padding:34px 0 0 0}
+.s14-card::before{content:attr(data-no);position:absolute;left:0;top:13px;width:42px;height:42px;border:1px solid rgba(163,38,32,.46);border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 22px/1 'DeckSerif';color:#A32620}
+.s14-card .tblock{font-size:39px;line-height:1.76;color:#3B241B;letter-spacing:0;text-align:left;padding-top:34px}
+.s14-card.c3 .tblock{font-size:39px;line-height:1.75}
+.s14-bottom{position:absolute;left:150px;top:766px;width:1620px}
+.s14-bottom .tblock{font-size:43px;line-height:1.82;color:#2D1B16;letter-spacing:.012em}
+.s14-rule{position:absolute;left:152px;top:936px;width:620px;height:1px;z-index:8;background:linear-gradient(90deg,rgba(163,38,32,.42),rgba(163,38,32,0));transform-origin:left center}
+
+/* ============================================================
+   15 所谓传承
+   ============================================================ */
+.s15-photo{left:0;top:0;width:660px;height:1080px;box-shadow:none}
+.s15-photo img{object-position:50% 38%}
+.s15-photo::after{display:none}
+.s15-shade{background:
+  linear-gradient(90deg,rgba(25,6,7,.22) 0%,rgba(25,6,7,0) 23%,rgba(25,6,7,.25) 48%,rgba(31,7,9,.92) 88%,#26090A 100%),
+  linear-gradient(180deg,rgba(18,4,5,.25),rgba(18,4,5,0) 28%,rgba(18,4,5,.1) 68%,rgba(18,4,5,.48) 100%)}
+.s15-glow{position:absolute;left:650px;top:220px;width:1150px;height:800px;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 42% 45%,rgba(208,117,55,.17) 0%,rgba(208,117,55,0) 66%)}
+.s15-copy{left:744px;top:124px;width:1080px}
+.s15-title{font-size:204px;line-height:1.04;margin-left:-8px;letter-spacing:.05em;color:#F0CC8A}
+.s15-body{position:absolute;left:748px;top:392px;width:1040px}
+.s15-body .tblock{font-size:65px;line-height:1.53;color:#F6E7CE;letter-spacing:.025em;font-weight:400}
+.s15-body .tblock + .tblock{margin-top:.06em}
+.s15-body .tblock.s15-tail{font-size:68px;font-weight:600;color:#F3CF8E;text-shadow:0 0 30px rgba(238,181,98,.18)}
+.s15-caption{position:absolute;left:58px;bottom:62px;z-index:12;font:400 21px/1 'DeckSans';letter-spacing:.2em;color:rgba(255,239,214,.86)}
+.s15-rule{position:absolute;left:702px;top:140px;width:2px;height:792px;z-index:6;background:linear-gradient(180deg,rgba(232,190,124,0),rgba(232,190,124,.6) 26%,rgba(232,190,124,.6) 72%,rgba(232,190,124,0));transform-origin:top center}
+.s15-seal{left:1690px;top:860px}
+.s15-seal .seal{width:92px;height:92px;font-size:33px;writing-mode:vertical-rl;transform:rotate(5deg)}
+
+/* ============================================================
+   16 信我读了，也读懂了
+   ============================================================ */
+.s16-peak{background:
+  radial-gradient(ellipse at 24% 58%,rgba(227,151,65,.25) 0%,rgba(227,151,65,0) 44%),
+  radial-gradient(ellipse at 88% 40%,rgba(197,62,39,.23) 0%,rgba(197,62,39,0) 46%),
+  linear-gradient(118deg,#210607 0%,#4D0C0E 52%,#260709 100%)!important}
+.s16-photo{left:1220px;top:0;width:700px;height:1080px;box-shadow:none}
+.s16-photo::after{display:none}
+.s16-photo img{object-position:51% 46%}
+.s16-shade{background:
+  linear-gradient(90deg,#230708 0%,rgba(35,7,8,1) 11%,rgba(35,7,8,.90) 19%,rgba(35,7,8,.52) 29%,rgba(35,7,8,0) 43%),
+  linear-gradient(180deg,rgba(22,5,6,.45) 0%,rgba(22,5,6,.03) 24%,rgba(22,5,6,0) 68%,rgba(22,5,6,.58) 100%)}
+.s16-glow{position:absolute;left:86px;top:360px;width:1080px;height:540px;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 44% 50%,rgba(244,190,103,.22) 0%,rgba(244,190,103,0) 68%)}
+.s16-copy{left:142px;top:196px;width:1030px}
+.s16-lead{font-size:46px;line-height:1.86;color:#F2E2C8;letter-spacing:.025em;font-weight:400;text-align:left}
+.s16-brush{margin-top:44px}
+.s16-brush .brush-line{font-size:136px;line-height:1.14;letter-spacing:.035em;white-space:nowrap}
+.s16-brush .ch{background:linear-gradient(180deg,#FFF3D0 0%,#F5D592 43%,#D9A258 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 28px rgba(240,181,91,.30))}
+.s16-rule{position:absolute;left:148px;top:118px;width:96px;height:3px;z-index:8;background:#E1B579;transform-origin:left center}
+.s16-seal{left:1090px;top:815px}
+.s16-seal .seal{width:112px;height:112px;font-size:40px;writing-mode:vertical-rl;transform:rotate(-5deg)}
+.s16-caption{position:absolute;left:146px;bottom:110px;z-index:12;font:400 20px/1 'DeckSans';letter-spacing:.22em;color:rgba(255,235,204,.72)}
+
+/* ============================================================
+   17 从今往后
+   ============================================================ */
+.s17-photo{left:1252px;top:132px;width:540px;height:806px}
+.s17-photo img{object-position:50% 36%}
+.s17-outline{position:absolute;left:1276px;top:156px;width:540px;height:806px;z-index:1;border:1px solid rgba(150,42,33,.34);border-radius:250px 250px 12px 12px;pointer-events:none}
+.s17-copy{left:146px;top:146px;width:1022px}
+.s17-title{font-size:90px;line-height:1.05;color:#9B211C}
+.s17-body{position:absolute;left:146px;top:274px;width:1090px}
+.s17-body .tblock{font-size:44px;line-height:1.82;color:#2D1B16;letter-spacing:.008em}
+.s17-body .tblock + .tblock{margin-top:.3em}
+.s17-body .tblock.s17-first{font-size:48px;line-height:1.66;font-weight:600;color:#8F1F1B;letter-spacing:.02em}
+.s17-rule{position:absolute;left:150px;top:724px;width:420px;height:1px;z-index:8;background:linear-gradient(90deg,rgba(163,38,32,.38),rgba(163,38,32,0));transform-origin:left center}
+.s17-seal{left:1128px;top:722px}
+.s17-seal .seal{width:94px;height:94px;font-size:34px;writing-mode:vertical-rl;transform:rotate(5deg)}
+.s17-caption{position:absolute;left:1310px;top:976px;z-index:9;font:400 24px/1 'DeckSans';letter-spacing:.28em;color:rgba(80,44,34,.58)}
+
+/* ============================================================
+   18 往这个方向走
+   ============================================================ */
+.s18-photo{left:124px;top:146px;width:528px;height:808px}
+.s18-photo img{object-position:50% 36%}
+.s18-outline{position:absolute;left:96px;top:174px;width:528px;height:808px;z-index:1;border:1px solid rgba(150,42,33,.36);border-radius:250px 250px 12px 12px;pointer-events:none}
+.s18-copy{left:724px;top:132px;width:1062px}
+.s18-title{font-size:86px;line-height:1.05;color:#9B211C}
+.s18-body{position:absolute;left:724px;top:262px;width:1040px}
+.s18-body .tblock{font-size:46px;line-height:1.84;color:#2D1B16;letter-spacing:.01em}
+.s18-body .tblock + .tblock{margin-top:.3em}
+.s18-body .tblock.s18-last{font-size:50px;line-height:1.72;font-weight:600;color:#8E1E1A;letter-spacing:.018em}
+.s18-rule{position:absolute;left:728px;top:866px;width:420px;height:1px;z-index:8;background:linear-gradient(90deg,rgba(163,38,32,.4),rgba(163,38,32,0));transform-origin:left center}
+.s18-seal{left:1690px;top:848px}
+.s18-seal .seal{width:96px;height:96px;font-size:35px;writing-mode:vertical-rl;transform:rotate(5deg)}
+.s18-credit{position:absolute;left:152px;top:978px;z-index:9;font:400 24px/1 'DeckSans';letter-spacing:.28em;color:rgba(80,44,34,.58)}
+
+/* ============================================================
+   19 春信已临
+   ============================================================ */
+.s19-bg{background:
+  radial-gradient(ellipse at 18% 20%,rgba(171,44,35,.35) 0%,rgba(171,44,35,0) 46%),
+  radial-gradient(ellipse at 80% 48%,rgba(242,161,107,.20) 0%,rgba(242,161,107,0) 45%),
+  linear-gradient(118deg,#250A0C 0%,#4D1012 50%,#200607 100%)!important}
+.s19-photo{left:1250px;top:0;width:670px;height:1080px;box-shadow:none}
+.s19-photo::after{display:none}
+.s19-photo img{object-position:48% 46%}
+.s19-shade{background:
+  linear-gradient(90deg,#2A0A0B 0%,rgba(42,10,11,.98) 13%,rgba(42,10,11,.86) 20%,rgba(42,10,11,.45) 31%,rgba(42,10,11,0) 46%),
+  linear-gradient(180deg,rgba(21,5,6,.42) 0%,rgba(21,5,6,0) 26%,rgba(21,5,6,0) 68%,rgba(21,5,6,.6) 100%)}
+.s19-glow{position:absolute;left:60px;top:150px;width:1080px;height:800px;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 38% 45%,rgba(205,90,43,.20) 0%,rgba(205,90,43,0) 68%)}
+.s19-copy{left:144px;top:132px;width:1070px}
+.s19-title{font-size:100px;line-height:1.05;color:#F0CC8A}
+.s19-body{position:absolute;left:146px;top:278px;width:1064px}
+.s19-body .tblock{font-size:45px;line-height:1.82;color:#F5E6CE;letter-spacing:.012em}
+.s19-body .tblock + .tblock{margin-top:.3em}
+.s19-body .tblock.s19-mid{font-size:52px;line-height:1.72;font-weight:600;color:#F3D08E;letter-spacing:.022em}
+.s19-body .tblock.s19-end{font-size:44px;color:#F6E5CA}
+.s19-seal{left:1068px;top:840px}
+.s19-seal .seal{width:100px;height:100px;font-size:36px;writing-mode:vertical-rl;transform:rotate(-4deg)}
+.s19-credit{position:absolute;left:60px;bottom:62px;z-index:12;font:400 20px/1 'DeckSans';letter-spacing:.22em;color:rgba(255,235,204,.72)}
+
+/* ============================================================
+   20 终幕
+   ============================================================ */
+.s20 .bgfill img{object-position:50% 42%}
+.s20-shade{background:
+  radial-gradient(ellipse at 50% 48%,rgba(20,4,5,.46) 0%,rgba(20,4,5,.63) 50%,rgba(12,3,4,.86) 100%),
+  linear-gradient(180deg,rgba(12,3,4,.62) 0%,rgba(12,3,4,.22) 30%,rgba(12,3,4,.3) 66%,rgba(12,3,4,.78) 100%)}
+.s20-kicker{color:#EBC98F}
+.s20-glow{position:absolute;left:360px;top:230px;width:1200px;height:660px;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(243,186,97,.23) 0%,rgba(243,186,97,0) 68%)}
+.s20-copy{left:160px;top:286px;width:1600px;text-align:center}
+.s20-title{margin:0 auto;width:1500px;text-align:center}
+.s20-title .brush-line{font-size:182px;line-height:1.1;letter-spacing:.055em;white-space:nowrap;text-align:center}
+.s20-title .ch{background:linear-gradient(180deg,#FFF5D8 0%,#F6D793 42%,#D8A15A 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 28px rgba(241,182,91,.34))}
+.s20-rule{position:absolute;left:50%;top:768px;width:360px;height:2px;margin-left:-180px;z-index:10;background:linear-gradient(90deg,rgba(244,211,157,0),#F4D39D 50%,rgba(244,211,157,0));transform-origin:center}
+.s20-sign{position:absolute;left:0;right:0;top:794px;z-index:12;text-align:center;font:400 31px/1.5 'DeckSerif';letter-spacing:.36em;color:#F4D9AA;text-shadow:0 4px 22px rgba(0,0,0,.42)}
+.s20-sign span{display:inline-block;padding-left:.36em}
+.s20-seal{left:50%;top:858px;margin-left:-44px}
+.s20-seal .seal{width:88px;height:88px;font-size:33px;transform:rotate(-3deg);writing-mode:vertical-rl}
+.s20-credit{position:absolute;left:0;right:0;bottom:56px;z-index:12;text-align:center;font:400 18px/1 'DeckSans';letter-spacing:.22em;color:rgba(250,229,192,.5)}
+
+/* ============================================================
+   放映控件（舞台之外）
+   ============================================================ */
+.deck-controls{font-family:'DeckSans',sans-serif;display:flex;align-items:center;gap:6px;bottom:18px;padding:7px 10px;border-radius:999px;background:rgba(22,8,8,.82);border:1px solid rgba(232,194,131,.28);box-shadow:0 10px 34px rgba(0,0,0,.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:1;transition:opacity .35s ease;white-space:nowrap}
+.deck-controls.idle{opacity:.18}
+.deck-controls:hover,.deck-controls:focus-within{opacity:1}
+.ctrl-btn{appearance:none;border:0;background:transparent;color:#F4E3C3;font:500 15px/1 'DeckSans';letter-spacing:.06em;padding:10px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s ease,color .2s ease}
+.ctrl-btn:hover{background:rgba(232,194,131,.15);color:#FFF2D6}
+.ctrl-btn:focus-visible{outline:2px solid #F1CB8B;outline-offset:2px}
+.ctrl-btn[disabled]{opacity:.32;cursor:default}
+.ctrl-btn.primary{color:#F6D391}
+.ctrl-btn.active{background:rgba(198,72,49,.35);color:#FFE8BE}
+.ctrl-sep{width:1px;height:20px;background:rgba(232,194,131,.23);margin:0 3px}
+.ctrl-count{font:500 14px/1 'DeckSans';letter-spacing:.15em;color:#E8C995;min-width:70px;text-align:center;padding:0 2px}
+.ctrl-progress{position:absolute;left:18px;right:18px;bottom:-1px;height:2px;border-radius:2px;background:rgba(232,194,131,.14);overflow:hidden}
+.ctrl-progress b{display:block;height:100%;width:0;background:linear-gradient(90deg,#B73B2F,#F0CB8B);transition:width .3s ease}
+.deck-title{position:fixed;left:22px;top:18px;z-index:999;color:rgba(244,222,184,.62);font:500 13px/1 'DeckSans';letter-spacing:.15em;pointer-events:none;transition:opacity .3s}
+body.recording .deck-controls,body.recording .edit-hotzone,body.recording .edit-toggle,body.recording .deck-title,body.recording .edit-status{display:none!important}
+.edit-hotzone{position:fixed;top:0;left:0;width:80px;height:80px;z-index:10000;cursor:pointer}
+.edit-toggle{position:fixed;left:20px;top:18px;z-index:10001;border:1px solid rgba(232,194,131,.34);background:rgba(22,8,8,.82);color:#F4E3C3;font:500 13px/1 'DeckSans';letter-spacing:.1em;padding:9px 13px;border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s ease,background .2s ease}
+.edit-toggle.show,.edit-toggle.active{opacity:1;pointer-events:auto}
+.edit-toggle:hover{background:rgba(77,26,20,.95)}
+.edit-status{position:fixed;right:20px;top:18px;z-index:1001;color:#F6D9A8;font:500 13px/1.4 'DeckSans';letter-spacing:.06em;background:rgba(22,8,8,.84);border:1px solid rgba(232,194,131,.26);border-radius:999px;padding:8px 14px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.edit-status.show{opacity:1}
+.slide.editing [contenteditable="plaintext-only"]{outline:1px dashed rgba(227,180,105,.55);outline-offset:5px;cursor:text}
+.slide [contenteditable="plaintext-only"]:focus{outline:2px solid #E9BB75!important;outline-offset:5px;background:rgba(255,235,190,.06)}
+
+/* ============================================================
+   手机端：保留完整舞台，控件收成一行；竖屏提示横过来更清楚
+   ============================================================ */
+.deck-viewport::after{display:none}
+@media (max-width:700px){
+  body{background:#0B0404}
+  .deck-title{left:14px;top:14px;font-size:12px;letter-spacing:.1em}
+  .deck-controls{left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:0;max-width:calc(100vw - 20px);padding:6px 5px;border-radius:20px}
+  .deck-controls .ctrl-sep,#btnAuto,#btnEdit,#btnSaveHtml,.edit-toggle{display:none!important}
+  .ctrl-btn{font-size:14px;letter-spacing:.02em;padding:11px 10px}
+  .ctrl-count{min-width:58px;font-size:13px;letter-spacing:.08em}
+  .deck-viewport::after{content:"横屏观看，字更清楚";display:block;position:fixed;left:0;right:0;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:999;text-align:center;color:rgba(244,222,184,.62);font:500 13px/1.6 'DeckSans',sans-serif;letter-spacing:.18em;pointer-events:none}
+  body:fullscreen .deck-viewport::after{display:none}
+}
+@media (max-width:700px) and (orientation:landscape){
+  .deck-viewport::after{display:none}
+  .deck-controls{bottom:calc(6px + env(safe-area-inset-bottom,0px));padding:4px 5px}
+  .ctrl-btn{padding:8px 10px}
+}
+@media (min-width:701px) and (max-width:950px) and (max-height:500px) and (orientation:landscape){
+  .deck-controls .ctrl-sep,#btnAuto,#btnEdit,#btnSaveHtml,.edit-toggle{display:none!important}
+  .deck-controls{gap:0;bottom:calc(6px + env(safe-area-inset-bottom,0px));padding:4px 5px}
+  .ctrl-btn{font-size:14px;letter-spacing:.02em;padding:8px 10px}
+  .ctrl-count{min-width:58px;font-size:13px;letter-spacing:.08em}
+}
+
+/* ============================================================
+   打印 / 静态导出
+   ============================================================ */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  .slide{display:block!important;position:relative!important;visibility:visible!important;opacity:1!important;break-after:page;page-break-after:always;z-index:auto!important;pointer-events:auto!important}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .slide .scene{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+  [data-anim]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+  .cover-title .ch,.gold-gradient .ch,.s13-b2 .ch,.s16-brush .ch,.s20-title .ch{filter:none!important}
+  .deck-controls,.edit-hotzone,.edit-toggle,.deck-title,.edit-status{display:none!important}
+  .slide.paper{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ============================================================
+   展信安 · 2027 新春家书  —  公开阅读版
+   Sits after the original deck.css and gently re-dresses the book.
+   ============================================================ */
+:root{
+  --paper:#F2E9DA;
+  --paper-deep:#E9DCC6;
+  --ink:#2D231E;
+  --ink-soft:#5E4B3E;
+  --cinnabar:#9E3C2B;
+  --cinnabar-deep:#7D2A20;
+  --gold:#C09A62;
+  --night:#160E0D;
+}
+html,body{background:#0F0908}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.deck-viewport{background:radial-gradient(ellipse at 50% 36%,#271512 0%,#110908 68%,#090504 100%)}
+.deck-stage{background:#170E0D}
+.slide.dark{background:#170E0D;color:#F3E6D0}
+.slide.dark .scene{background:radial-gradient(ellipse at 70% 30%,#2A1311 0%,#1B0E0D 48%,#140B0A 100%)}
+.slide.paper{background:var(--paper);color:var(--ink)}
+.slide.paper .scene{background:linear-gradient(135deg,#F6EFE2 0%,#EFE3D0 47%,#E8D9C1 100%)}
+.slide::before{opacity:.24}
+.slide.paper .scene::after{opacity:.55}
+.paper .hl{color:var(--cinnabar);font-weight:600}
+.paper .hl-2{color:#8C6338;font-weight:600}
+.dark .hl{color:#E8BD84;font-weight:600}
+.dark .hl-2{color:#F1D5A6;font-weight:600}
+/* remove the repetitive red square seals and rigid frames */
+.seal-wrap{display:none!important}
+.frame{display:none!important}
+/* modern, quieter running furniture */
+.deck-title,.edit-hotzone,.edit-toggle,.edit-status,#btnAuto,#btnEdit,#btnSaveHtml,.deck-controls .ctrl-sep{display:none!important}
+.kicker{left:128px;top:72px;gap:14px;font:500 20px/1 'DeckSans';letter-spacing:.26em;color:rgba(232,196,144,.86)}
+.kicker i{width:28px;height:1px;background:currentColor;opacity:.75;transform:none;box-shadow:none}
+.paper .kicker{color:#8F4A39}
+.paper .kicker i{background:currentColor;opacity:.7}
+.foot-mark{left:88px;bottom:48px;font-size:17px;letter-spacing:.3em;opacity:.75}
+.page-no{right:84px;bottom:50px;font-size:18px;letter-spacing:.18em}
+.paper .foot-mark,.paper .page-no{color:rgba(78,50,36,.58)}
+/* cover: deepen the lantern-night and calm the title */
+.cover .scene{background:radial-gradient(ellipse at 50% 30%,#2B1611,#130B0A)}
+.cover .bgfill img{object-position:50% 52%;filter:saturate(.86) contrast(1.02)}
+.cover .cover-top{left:154px;top:112px;font-size:22px;letter-spacing:.4em;color:#D7AE77}
+.cover .cover-orn{left:154px;top:166px;width:78px;background:linear-gradient(90deg,#E4B676,rgba(228,182,118,0))}
+.cover .cover-pre{left:156px;top:214px;font-size:28px;letter-spacing:.44em;color:#E8C993}
+.cover .cover-title{left:110px;top:292px;font-size:254px;letter-spacing:8px}
+.cover .cover-title .ch{background:linear-gradient(180deg,#FFF9E8 0%,#F3D9A7 40%,#D7A160 82%,#B57C47 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 18px 38px rgba(0,0,0,.45))}
+.cover .cover-rule{left:158px;top:702px;width:360px}
+.cover .cover-sub{left:156px;top:734px;font-size:39px;letter-spacing:.09em;color:#F7ECD8}
+.cover .cover-meta{left:158px;top:818px;font-size:22px;letter-spacing:.28em;color:#D6B682}
+.cover .cover-credit{left:154px;bottom:58px;font-size:18px;color:rgba(240,218,182,.52)}
+.cover .cover-title{gap:4px}
+/* give photographs a quiet print-magazine feeling */
+.photo::after{inset:16px;border-color:rgba(255,237,208,.34)}
+.s5-photo{position:absolute;left:0;top:0;width:840px;height:1080px;z-index:2;overflow:hidden;clip-path:polygon(0 0,100% 0,93% 100%,0 100%);background:#231411}
+.s5-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.s5-photo span{position:absolute;left:42px;top:36px;z-index:5;display:block;padding:10px 16px;border-radius:999px;background:rgba(22,12,10,.46);border:1px solid rgba(255,232,198,.22);font:400 16px/1 'DeckSans';letter-spacing:.16em;color:rgba(255,235,207,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.s5-edge{left:790px}
+.s5-copy{left:930px;width:900px}
+.s5-body{left:930px;width:870px}
+.s5-body .tblock{font-size:43px;line-height:1.85}
+#s05 .kicker{left:930px}
+.s5-title{font-size:82px}
+.s5-credit{left:56px;bottom:60px;color:rgba(255,238,216,.78);letter-spacing:.18em}
+/* slide 15 — family portrait ribbon, paper band below */
+.s15f{background:var(--paper)!important}
+.s15f .scene{background:var(--paper)!important}
+.s15f-photo{position:absolute;left:0;top:0;width:1920px;height:640px;z-index:2;overflow:hidden;background:#2a1712}
+.s15f-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 43%;display:block;filter:saturate(.94) contrast(1.02)}
+.s15f-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,8,.18) 0%,rgba(20,10,8,0) 18%,rgba(242,233,218,0) 68%,#F2E9DA 100%),linear-gradient(90deg,rgba(240,231,219,.16),rgba(240,231,219,0) 32%)}
+.s15f-pin{position:absolute;left:96px;top:64px;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 22px;border-radius:999px;background:rgba(24,12,10,.54);border:1px solid rgba(255,233,201,.24);color:#F6E5CA;font:500 20px/1 'DeckSans';letter-spacing:.24em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.s15f-pin i{display:block;width:5px;height:5px;border-radius:50%;background:#E1B66F}
+.s15f-caption{position:absolute;left:128px;top:584px;z-index:4;font:400 17px/1 'DeckSans';letter-spacing:.2em;color:rgba(70,46,39,.62)}
+.s15f-title{position:absolute;left:118px;top:696px;z-index:5;font-size:166px;line-height:1;color:var(--cinnabar-deep);letter-spacing:.06em}
+.s15f-quote{position:absolute;left:664px;top:722px;width:1110px;z-index:5}
+.s15f-quote .tblock{font:400 46px/1.9 'DeckSerif';letter-spacing:.035em;color:#2E2420;text-align:left;text-justify:none;white-space:normal}
+.s15f-quote .tblock + .tblock{margin-top:0}
+.s15f-quote .hl{color:var(--cinnabar);font-weight:600}
+.s15f-rule{position:absolute;left:618px;top:726px;width:1px;height:214px;z-index:4;background:linear-gradient(180deg,rgba(143,74,57,.05),rgba(143,74,57,.42) 25%,rgba(143,74,57,.42) 75%,rgba(143,74,57,.05))}
+.s15f-quote .s15-tail{color:var(--cinnabar);font-weight:600}
+.s15f .foot-mark{color:rgba(78,50,36,.56)}
+.s15f .page-no{color:rgba(78,50,36,.58)}
+/* final page */
+.s20-credit{color:rgba(236,204,158,.55);letter-spacing:.15em;font-size:18px}
+.s20 .foot-mark{display:none}
+.s20-kicker{color:rgba(232,196,144,.85)}
+/* ---------- public navigation: minimal, candle-lit ---------- */
+.deck-controls{bottom:20px;gap:2px;padding:6px 8px;border-radius:999px;background:rgba(23,13,12,.78);border:1px solid rgba(220,180,124,.26);box-shadow:0 16px 38px rgba(0,0,0,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:1!important}
+.ctrl-btn{font-size:14px;font-weight:500;letter-spacing:.08em;padding:10px 15px;color:#F2DFC2}
+.ctrl-btn:hover{background:rgba(226,187,128,.14);color:#FFF4DE}
+.ctrl-btn.primary{color:#F0CB91}
+.ctrl-count{font:500 13px/1 'DeckSans';letter-spacing:.14em;color:rgba(244,226,198,.7);padding:0 13px}
+.ctrl-btn#btnMusic{color:#E8C893}
+.ctrl-btn#btnMusic::before{content:"♪";display:inline-block;margin-right:7px;font-size:13px;opacity:.8;transform:translateY(-1px)}
+.ctrl-btn#btnMusic.muted{color:rgba(244,226,198,.55)}
+.ctrl-btn#btnMusic.muted::before{opacity:.35;text-decoration:line-through}
+.ctrl-progress{position:absolute;left:24px;right:24px;bottom:1px;height:1px;background:rgba(255,232,196,.08);overflow:hidden;border-radius:1px}
+.ctrl-progress b{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(219,172,108,.5),#E9C48F);transition:width .45s ease}
+body:not(.letter-open) .deck-controls{opacity:0!important;pointer-events:none}
+.deck-viewport{opacity:0;transition:opacity 1.1s ease}
+body.letter-open .deck-viewport{opacity:1}
+/* ============================================================
+   The envelope gate
+   ============================================================ */
+.gate{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#F4E6CD;background:#160E0D;transition:opacity .85s ease,visibility .85s ease}
+.gate-bg{position:absolute;inset:-4%;background:url('assets/img/cover_lantern_sea.jpg') center 45%/cover no-repeat;filter:blur(7px) saturate(.72) brightness(.43);transform:scale(1.04);animation:gateBreathe 16s ease-in-out infinite alternate}
+.gate::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,rgba(78,31,20,.18) 0%,rgba(24,13,11,.52) 46%,rgba(9,5,4,.92) 100%);z-index:1}
+.gate::after{content:"";position:absolute;inset:0;z-index:1;opacity:.32;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+.gate-inner{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(18px,3vh,48px) 20px;box-sizing:border-box}
+.gate-top{display:flex;align-items:center;gap:18px;margin-bottom:clamp(22px,4.2vh,52px);font:500 clamp(12px,1.15vw,18px)/1 'DeckSans';letter-spacing:.46em;color:#DBB678}
+.gate-top::before,.gate-top::after{content:"";width:clamp(34px,6vw,92px);height:1px;background:linear-gradient(90deg,transparent,rgba(220,178,112,.65))}
+.gate-top::after{transform:scaleX(-1)}
+.envelope{position:relative;width:min(590px,84vw);aspect-ratio:1.42/1;cursor:pointer;outline:none;perspective:1300px;animation:envFloat 5.2s ease-in-out infinite;user-select:none;-webkit-tap-highlight-color:transparent}
+.envelope:focus-visible{outline:2px solid #F1D19B;outline-offset:18px;border-radius:6px}
+.envelope .env-shadow{position:absolute;left:6%;right:6%;bottom:-10%;height:17%;border-radius:50%;background:rgba(0,0,0,.56);filter:blur(20px);transition:all .8s cubic-bezier(.22,.7,.2,1)}
+.envelope .env-body{position:absolute;inset:0;border-radius:7px;background:linear-gradient(145deg,#F3E6CE 0%,#E8D6B8 58%,#D9C19F 100%);box-shadow:0 30px 70px rgba(0,0,0,.48),inset 0 0 0 1px rgba(255,247,229,.7);overflow:visible}
+.envelope .env-body::before{content:"";position:absolute;inset:12px;border:1px solid rgba(147,91,62,.34);border-radius:3px;z-index:1}
+.envelope .env-body::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 32%),repeating-linear-gradient(0deg,rgba(100,67,45,.035) 0 1px,transparent 1px 5px);mix-blend-mode:multiply;z-index:0;pointer-events:none}
+.envelope .letter-sheet{position:absolute;left:8.5%;right:8.5%;top:7%;height:90%;z-index:2;border-radius:3px;background:linear-gradient(175deg,#FCF5E5 0%,#F4E8D2 60%,#EADCBE 100%);box-shadow:0 -10px 30px rgba(70,39,24,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4% 6% 8%;box-sizing:border-box;transition:transform .9s cubic-bezier(.2,.75,.22,1)}
+.envelope .letter-sheet::before{content:"";position:absolute;left:6%;right:6%;top:6%;bottom:6%;border:1px solid rgba(159,79,52,.25);pointer-events:none}
+.letter-sheet .ls-eyebrow{position:relative;font:500 clamp(10px,1.02vw,14px)/1 'DeckSans';letter-spacing:.42em;color:#8F5B43;margin-bottom:clamp(10px,1.7vh,22px)}
+.letter-sheet .ls-title{position:relative;font-family:'DeckBrush','DeckSerif';font-size:clamp(52px,8vw,112px);line-height:1.05;color:#8E2F23;letter-spacing:.09em;margin-left:.09em;text-shadow:0 3px 0 rgba(143,47,34,.06)}
+.letter-sheet .ls-rule{position:relative;width:38%;height:1px;background:linear-gradient(90deg,transparent,rgba(143,62,42,.48) 22%,rgba(143,62,42,.48) 78%,transparent);margin:clamp(10px,1.8vh,22px) 0 clamp(10px,1.7vh,18px)}
+.letter-sheet .ls-sub{position:relative;font:400 clamp(12px,1.32vw,19px)/1.7 'DeckSerif';letter-spacing:.12em;color:#4D3A2F;white-space:nowrap}
+.letter-sheet .ls-note{position:relative;margin-top:clamp(5px,.8vh,10px);font:400 clamp(10px,.95vw,13px)/1.5 'DeckSans';letter-spacing:.2em;color:rgba(105,73,52,.66)}
+.envelope .env-pocket{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:3;border-radius:0 0 7px 7px;background:linear-gradient(160deg,#ECDCC2 0%,#E0CBAA 58%,#D2B891 100%);clip-path:polygon(0 100%,0 12%,50% 60%,100% 12%,100% 100%);box-shadow:inset 0 2px 0 rgba(255,247,228,.5)}
+.envelope .env-fold-r{position:absolute;top:0;right:0;width:50%;height:100%;z-index:3;background:linear-gradient(205deg,rgba(255,245,225,.44),rgba(169,131,93,.18));clip-path:polygon(100% 0,100% 100%,0 100%,48% 58%);pointer-events:none;border-bottom-right-radius:7px}
+.envelope .env-fold-l{position:absolute;top:0;left:0;width:50%;height:100%;z-index:3;background:linear-gradient(155deg,rgba(255,247,231,.36),rgba(169,131,93,.12));clip-path:polygon(0 0,0 100%,52% 58%);pointer-events:none}
+.envelope .env-flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:5;background:linear-gradient(180deg,#F5E8CF 0%,#E8D2AD 88%,#DDC299 100%);clip-path:polygon(0 0,100% 0,50% 100%);box-shadow:0 3px 10px rgba(94,52,29,.15);transform-origin:50% 0;transition:transform .85s cubic-bezier(.3,.7,.2,1);border-radius:7px 7px 0 0}
+.envelope .env-flap::after{content:"";position:absolute;inset:9px 9px 0;background:linear-gradient(180deg,rgba(255,250,238,.36),transparent);clip-path:polygon(0 0,100% 0,50% 96%);pointer-events:none}
+.envelope .wax{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);z-index:6;width:clamp(52px,6vw,82px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DeckBrush','DeckSerif';font-size:clamp(26px,3vw,40px);color:#F6DFC3;background:radial-gradient(circle at 35% 30%,#C55240 0%,#A03225 46%,#7F2118 100%);box-shadow:0 4px 12px rgba(75,20,13,.45),inset 0 0 0 4px rgba(255,224,193,.16),inset 0 0 0 7px rgba(95,22,15,.18);transition:transform .65s ease,top .8s cubic-bezier(.2,.75,.2,1),opacity .6s ease;text-shadow:0 1px 1px rgba(72,18,11,.45)}
+.envelope .wax::before{content:"";position:absolute;inset:-7px;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;background:rgba(147,43,32,.26);z-index:-1;transform:rotate(17deg)}
+.envelope:hover .letter-sheet,.envelope:focus-visible .letter-sheet{transform:translateY(-11%)}
+.envelope:hover .env-flap,.envelope:focus-visible .env-flap{transform:rotateX(-34deg)}
+.envelope:hover .wax,.envelope:focus-visible .wax{top:20%;transform:translate(-50%,-50%) rotate(-10deg) scale(.92)}
+.envelope:hover .env-shadow,.envelope:focus-visible .env-shadow{transform:scale(1.08);opacity:.8}
+.gate-hint{margin-top:clamp(36px,6.5vh,64px);font:400 clamp(13px,1.25vw,18px)/1 'DeckSerif';letter-spacing:.36em;color:#EFD3A2;opacity:.96;display:flex;align-items:center;gap:16px;cursor:pointer}
+.gate-hint::before,.gate-hint::after{content:"";width:4px;height:4px;border-radius:50%;background:#D8A968;opacity:.75;box-shadow:0 0 9px rgba(225,176,102,.7)}
+.gate-note{margin-top:clamp(11px,1.8vh,18px);font:400 clamp(10px,.92vw,13px)/1.5 'DeckSans';letter-spacing:.22em;color:rgba(225,194,151,.58)}
+.gate.opening{opacity:0;visibility:hidden;pointer-events:none}
+.gate.opening .envelope{animation:none;transform:translateY(-16%) scale(1.04) rotate(-1deg);transition:transform .85s cubic-bezier(.3,.7,.2,1),opacity .8s ease;opacity:0}
+.gate.opening .gate-hint,.gate.opening .gate-note{opacity:0;transition:opacity .4s ease}
+.gate.opening .letter-sheet{transform:translateY(-28%);transition:transform 1s cubic-bezier(.22,.7,.2,1)}
+.gate.opening .env-flap{transform:rotateX(-158deg);transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+.gate.opening .wax{top:18%;opacity:0;transform:translate(-50%,-50%) rotate(-24deg) scale(.8);transition:all .65s ease}
+@keyframes gateBreathe{from{transform:scale(1.04)}to{transform:scale(1.1)}}
+@keyframes envFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+/* ---------- responsive public controls ---------- */
+@media (max-width:900px){
+  .deck-controls{bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px);box-sizing:border-box;padding:5px 6px}
+  .ctrl-btn{padding:9px 11px;font-size:13px}
+  .ctrl-count{padding:0 8px;font-size:12px}
+}
+@media (max-width:520px){
+  .gate-top{margin-bottom:26px;letter-spacing:.32em}
+  .envelope{width:86vw}
+  .gate-hint{letter-spacing:.24em;margin-top:36px}
+  .letter-sheet .ls-sub{letter-spacing:.06em}
+  .deck-controls{bottom:max(8px,env(safe-area-inset-bottom));gap:0;padding:4px 5px}
+  .ctrl-btn{padding:9px 9px;font-size:12px;letter-spacing:.02em}
+  .ctrl-btn#btnMusic::before{margin-right:4px;font-size:11px}
+  .ctrl-count{padding:0 6px;font-size:11px;letter-spacing:.06em}
+}
+@media (max-height:760px){
+  .gate-top{margin-bottom:20px}
+  .envelope{width:min(520px,72vw)}
+  .gate-hint{margin-top:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .gate-bg,.envelope{animation:none}
+  .gate,.gate .envelope,.gate .letter-sheet,.gate .env-flap,.gate .wax,.gate .gate-hint{transition-duration:.01s}
+}
+
+/* ============================================================
+   Envelope, final direction: a cinnabar red-paper envelope with
+   gold lettering. (Later rules deliberately supersede v1 above.)
+   ============================================================ */
+.envelope{width:min(560px,82vw);aspect-ratio:1.4/1;animation:envFloat 5.6s ease-in-out infinite}
+.envelope .env-shadow{left:5%;right:5%;bottom:-9%;height:16%;background:rgba(0,0,0,.62);filter:blur(22px)}
+.envelope .env-body{overflow:hidden;background:radial-gradient(ellipse at 28% 12%,#B24633 0%,#922C21 38%,#701C17 100%);box-shadow:0 34px 78px rgba(0,0,0,.55),0 2px 0 rgba(255,220,170,.14),inset 0 0 0 1px rgba(255,215,163,.22);border-radius:9px}
+.envelope .env-body::before{content:"";position:absolute;inset:14px;border:1px solid rgba(246,207,150,.3);border-radius:4px;z-index:2;background:none;pointer-events:none}
+.envelope .env-body::after{content:"";position:absolute;inset:0;border-radius:9px;z-index:0;opacity:.45;mix-blend-mode:soft-light;background:repeating-linear-gradient(0deg,rgba(255,226,186,.08) 0 1px,transparent 1px 5px),radial-gradient(ellipse at 50% 115%,rgba(56,12,10,.45),transparent 60%)}
+.envelope .env-pocket{height:60%;z-index:3;border-radius:0 0 9px 9px;background:linear-gradient(160deg,#A03426 0%,#89261D 52%,#6E1B16 100%);clip-path:polygon(0 100%,0 7%,50% 53%,100% 7%,100% 100%);box-shadow:none}
+.envelope .env-pocket::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,205,148,.12) 0%,rgba(255,205,148,0) 25%,rgba(58,10,8,.16) 100%);pointer-events:none}
+.envelope .env-fold-l,.envelope .env-fold-r{display:none}
+.envelope .env-flap{height:58%;z-index:5;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#C0503A 0%,#A53729 55%,#8C2A20 100%);box-shadow:0 5px 12px rgba(42,10,8,.26);clip-path:polygon(0 0,100% 0,50% 100%)}
+.envelope .env-flap::after{inset:0;background:linear-gradient(180deg,rgba(255,230,198,.16),rgba(255,255,255,0) 48%);clip-path:polygon(0 0,100% 0,50% 100%)}
+.envelope .wax{top:52%;width:clamp(52px,5.3vw,72px);color:#6F1F17;font-size:clamp(25px,2.8vw,36px);background:radial-gradient(circle at 34% 28%,#F9E2B4 0%,#E6BD7B 42%,#BC894A 82%,#9C6C35 100%);box-shadow:0 5px 14px rgba(40,9,7,.55),inset 0 0 0 4px rgba(255,239,205,.24),inset 0 0 0 7px rgba(116,69,27,.26);text-shadow:0 1px 0 rgba(255,240,212,.35)}
+.envelope .wax::before{inset:-6px;background:rgba(244,203,138,.16);box-shadow:0 0 18px rgba(240,182,106,.22)}
+.envelope .env-label{position:absolute;left:8%;right:8%;top:58%;bottom:8%;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:opacity .4s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.env-label .ls-title{font-family:'DeckBrush','DeckSerif';font-size:clamp(58px,7vw,94px);line-height:1;letter-spacing:.1em;padding-left:.1em;color:#F7DCA9;background:linear-gradient(180deg,#FFF1D3 0%,#F4D39C 42%,#D9A965 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 4px rgba(40,9,7,.35))}
+.env-label .ls-rule{display:block;width:min(180px,32vw);height:1px;margin:clamp(7px,1.2vh,12px) 0 clamp(7px,1.1vh,10px);background:linear-gradient(90deg,transparent,rgba(244,205,144,.72) 22%,rgba(244,205,144,.72) 78%,transparent)}
+.env-label .ls-sub{display:block;font:400 clamp(12px,1.15vw,17px)/1.4 'DeckSerif';letter-spacing:.26em;padding-left:.26em;color:rgba(255,225,180,.9);white-space:nowrap}
+.envelope:hover .env-flap,.envelope:focus-visible .env-flap{transform:rotateX(-26deg)}
+.envelope:hover .wax,.envelope:focus-visible .wax{top:47%;transform:translate(-50%,-50%) rotate(-6deg) scale(.98)}
+.envelope:hover .env-body,.envelope:focus-visible .env-body{filter:brightness(1.06)}
+.envelope:hover .env-label,.envelope:focus-visible .env-label{transform:translateY(4px)}
+.gate.opening .env-label{opacity:0;transform:translateY(10px)}
+.gate.opening .env-flap{transform:rotateX(-148deg);transition:transform .95s cubic-bezier(.3,.7,.2,1)}
+.gate.opening .wax{top:24%;opacity:0;transform:translate(-50%,-50%) rotate(-25deg) scale(.75);transition:all .55s ease}
+@media (max-width:520px){.envelope{width:86vw}.env-label .ls-title{font-size:clamp(56px,15vw,84px)}}
+@media (max-height:760px){.envelope{width:min(500px,68vw)}}
+
+/* performance-conscious gate backdrop: pre-blurred static asset, no live filters */
+.gate-bg{inset:0;background:url('assets/img/gate_bg.jpg') center/cover no-repeat;filter:none;transform:none;animation:none}
+.gate::after{display:none}
+.deck-viewport{visibility:hidden}
+body.letter-open .deck-viewport{visibility:visible}
+
+/* final layout polish after visual review */
+.s5-credit{display:none!important}
+.s20-credit{display:none!important}
+.s15f-title{top:686px}
+.s15f-rule{top:668px;height:164px}
+.s15f-quote{top:640px!important}
+.s15f-quote .tblock{font-size:36px!important;line-height:1.28!important;margin:0!important}
+.s15f-quote .s15-tail{font-size:43px!important;line-height:1.18!important;margin-top:2px!important}
+.envelope .wax{top:44%}
+.envelope:hover .wax,.envelope:focus-visible .wax{top:40%}
+.gate.opening .wax{top:20%}
+
+</style>
+</head>
+<body>
+<div class="gate" id="letterGate" role="dialog" aria-modal="true" aria-label="展信安：打开这封家书">
+  <div class="gate-bg" aria-hidden="true"></div>
+  <div class="gate-inner">
+    <div class="gate-top">二〇二七 · 新春家书</div>
+    <div class="envelope" id="openEnvelope" role="button" tabindex="0" aria-label="轻触信封，开始阅读">
+      <div class="env-shadow"></div>
+      <div class="env-body"></div>
+      <div class="env-pocket"></div><div class="env-fold-l"></div><div class="env-fold-r"></div>
+      <div class="env-flap"></div><div class="wax">信</div>
+      <div class="env-label">
+        <span class="ls-title">展信安</span>
+        <span class="ls-rule"></span>
+        <span class="ls-sub">见字如面 · 见信如晤</span>
+      </div>
+    </div>
+    <div class="gate-hint" id="gateHint">轻触信封 · 展信</div>
+    <div class="gate-note">建议横屏观看 · 打开后音乐轻起</div>
+  </div>
+</div>
+<div class="deck-viewport" id="deckViewport">
+  <div class="deck-stage" id="deckStage" role="region" aria-label="展信安 · 2027 新春家书">
+<section class="slide dark cover" id="s01" data-enter="zoom" data-enter-dur="1.15" data-hold="7.5" aria-label="封面：见字如面"><div class="scene">
+<div class="bgfill" data-anim="fade" data-delay="0" data-dur="1.3"><img class="amb" data-amb="zoom" data-amp=".075" src="assets/img/cover_lantern_sea.jpg" alt="成排高悬的红灯笼，像一场灯海"></div>
+<div class="cover-shade overlay"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="cover-top" data-anim="fade" data-delay="0.25" data-dur="0.9">2027 <b>·</b> 新春</div>
+<div class="cover-orn" data-anim="grow" data-delay="0.4" data-dur="0.95"></div>
+<div class="cover-pre" data-anim="brush" data-delay="0.5" data-dur="1.0">纸短情长　落笔有声</div>
+<h1 class="cover-title" aria-label="见字如面"><span class="ch" data-anim="brush" data-delay="0.62" data-dur="1.05">见</span><span class="ch" data-anim="brush" data-delay="0.76" data-dur="1.05">字</span><span class="ch" data-anim="brush" data-delay="0.90" data-dur="1.05">如</span><span class="ch" data-anim="brush" data-delay="1.04" data-dur="1.05">面</span></h1>
+<div class="cover-rule" data-anim="grow" data-delay="1.25" data-dur="0.95"></div>
+<p class="cover-sub" data-anim="rise" data-delay="1.35" data-dur="0.95">读大伯《新年家书》《后记》有感</p>
+<p class="cover-meta" data-anim="fade" data-delay="1.6" data-dur="0.85">一封家书 <em>·</em> 两代人的来处 <em>·</em> 一封回信</p>
+<div class="seal-wrap cover-seal" data-anim="stamp" data-delay="1.9" data-dur="0.75"><div class="seal">安康</div></div>
+<p class="cover-credit" data-anim="fade" data-delay="1.8" data-dur="0.9">新春 · 读信 · 回信</p>
+<div class="page-no">01 <span>/ 20</span></div>
+<div class="dust" data-dust="30"></div>
+</div></section>
+<section class="slide dark" id="s02" data-enter="veil" data-enter-dur="0.95" data-hold="8.5" aria-label="缘起：借这封回信，同大伯多说几句"><div class="scene">
+<div class="photo s2-photo" data-anim="zoom" data-delay="0.05" data-dur="1.3"><img class="amb" data-amb="zoom" data-amp=".06" src="assets/img/opening_lanterns.jpg" alt="街巷上空一串串红灯笼"></div>
+<div class="s2-shade overlay" data-anim="fade" data-delay="0.2" data-dur="1.1"></div>
+<div class="s2-glow amb" data-amb="pulse" data-amp=".08"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker " data-anim="fade" data-delay="0.25" data-dur="0.8"><span>缘起</span><i></i><span>一封家书</span></div>
+<div class="essay s2-copy"><p class="tblock " data-anim="blur" data-delay="0.35" data-dur="1.05">元旦这天，家族群里格外热闹，祝福和红包一个接一个。我也来凑个热闹，只是想在<strong class="hl">“元旦快乐”</strong>之外，<strong class="hl">借这封回信</strong>，同大伯<strong class="hl">多说几句</strong>。</p></div>
+<div class="s2-rule" data-anim="grow" data-delay="1.2" data-dur="0.9"></div>
+<p class="s2-tag" data-anim="rise" data-delay="1.35" data-dur="0.85">纸短情长，见字如晤</p>
+<div class="seal-wrap s2-seal" data-anim="stamp" data-delay="1.6" data-dur="0.75"><div class="seal">缘起</div></div>
+<div class="foot-mark">见字如面</div><div class="page-no">02 <span>/ 20</span></div>
+<div class="dust" data-dust="16"></div>
+</div></section>
+<section class="slide paper" id="s03" data-enter="door" data-enter-dur="0.95" data-hold="7.6" aria-label="灯下：这次却一句一句读了下来"><div class="scene">
+<div class="s3-photo-outline" aria-hidden="true"></div>
+<div class="photo s3-photo arch" data-anim="zoom" data-delay="0.3" data-dur="1.2"><img class="amb" data-amb="zoom" data-amp=".04" src="assets/img/letter_ink.jpg" alt="旧书页上的墨色字迹"></div>
+<div class="brush-title s3-title"><span class="ch" data-anim="brush" data-delay="0.28" data-dur="0.95">灯</span><span class="ch" data-anim="brush" data-delay="0.42" data-dur="0.95">下</span></div>
+<div class="essay s3-body"><p class="tblock " data-anim="blur" data-delay="0.38" data-dur="1.05">大伯，您发在群里的家书和后记，我读了好几遍。说来惭愧，平时长辈发来长消息，我常是<strong class="hl">匆匆划过</strong>；这回却<strong class="hl">一句一句读了下来</strong>。从前读古人的赋与序，隔着千百年的光阴；这一次，信中的“先父母”却是生养大伯的人，也是<strong class="hl-2">我的祖辈</strong>。</p></div>
+<div class="s3-caption" data-anim="fade" data-delay="1.3">灯下读信</div>
+<div class="seal-wrap s3-seal" data-anim="stamp" data-delay="1.45" data-dur="0.75"><div class="seal">细读</div></div>
+<div class="foot-mark">见字如面</div><div class="page-no">03 <span>/ 20</span></div>
+</div></section>
+<section class="slide dark" id="s04" data-enter="rise" data-enter-dur="0.95" data-hold="9.0" aria-label="纸上“躬耕陇亩”“未习诗书”，已不再是典故"><div class="scene">
+<div class="s4-glow amb" data-amb="pulse" data-amp=".06"></div>
+<div class="s4-lamp" aria-hidden="true">灯</div>
+<div class="s4-rule" data-anim="grow" data-axis="y" data-delay="0.28" data-dur="1.1"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker " data-anim="fade" data-delay="0.24" data-dur="0.8"><span>纸上的祖辈</span><i></i><span>昏灯 · 辛劳 · 脚下的路</span></div>
+<div class="essay s4-copy">
+<p class="tblock s4-b1" data-anim="blur" data-delay="0.34" data-dur="1.05">纸上<strong class="hl">“躬耕陇亩”“未习诗书”</strong>这些字，于我来说，已不再是典故。我仿佛看见寒夜里<strong class="hl-2">一盏昏灯</strong>，两个没有读过书的老人，把一生的辛劳都<strong class="hl-2">铺成儿女脚下的路</strong>。</p>
+<p class="tblock s4-b2" data-anim="rise" data-delay="0.82" data-dur="0.95">他们未必讲得出多少大道理，却用一辈子把<strong class="hl">“穷不失志，贱能守心”</strong>八个字写得极重。</p>
+</div>
+<div class="seal-wrap s4-seal" data-anim="stamp" data-delay="1.65" data-dur="0.75"><div class="seal">感恩</div></div>
+<div class="foot-mark">见字如面</div><div class="page-no">04 <span>/ 20</span></div>
+<div class="dust" data-dust="22"></div>
+</div></section>
+<section class="slide paper s05" id="s05" data-enter="veil" data-enter-dur="0.95" data-hold="8.8" aria-label="喜事的来处：天道酬勤，读书改变命运"><div class="scene">
+<div class="s5-photo" data-anim="fade" data-delay="0.12" data-dur="1.35"><img class="amb" data-amb="zoom" data-amp=".03" src="assets/img/uncle_portrait_lantern.jpg" alt="大伯的肖像：他微微仰头，笑着；身后是柔化的新春灯笼"><span>大伯 · 原照由家人提供，灯笼背景来自 Pexels</span></div>
+<div class="s5-shade overlay"></div>
+<div class="s5-edge" data-anim="grow" data-axis="y" data-delay="0.28" data-dur="1.1"></div>
+<div class="kicker" data-anim="fade" data-delay="0.25" data-dur="0.8"><span>来处</span><i></i><span>灯火里的家</span></div>
+<div class="essay s5-copy"><div class="brush-title s5-title"><span class="ch" data-anim="brush" data-delay="0.30" data-dur="0.9">喜</span><span class="ch" data-anim="brush" data-delay="0.38" data-dur="0.9">事</span><span class="ch" data-anim="brush" data-delay="0.45" data-dur="0.9">的</span><span class="ch" data-anim="brush" data-delay="0.52" data-dur="0.9">来</span><span class="ch" data-anim="brush" data-delay="0.60" data-dur="0.9">处</span></div></div>
+<div class="essay s5-body"><p class="tblock " data-anim="blur" data-delay="0.48" data-dur="1.05">读到“含辛茹苦，抚育子女七人；瓜瓞绵延，宗亲六十余众”，我<strong class="hl">心里忽然一沉</strong>，继而涌起一种说不出的<strong class="hl-2">敬意</strong>。过去一年，家里添丁、履新，有人远行求学，喜事不少；大伯却把<strong class="hl">最重的一笔</strong>，落在了这些喜事的<strong class="hl-2">来处</strong>。</p></div>
+<div class="s5-credit" data-anim="fade" data-delay="1.1">大伯 · 照片经裁切与背景合成 · 背景图来自 Pexels</div>
+<div class="page-no">05 <span>/ 20</span></div>
+</div></section>
+<section class="slide dark" id="s06" data-enter="door" data-enter-dur="0.95" data-hold="7.8" aria-label="天道酬勤：汗水与骨气垫厚的土地"><div class="scene">
+<div class="s6-watermark" aria-hidden="true">勤</div>
+<div class="s6-photo-back" data-anim="fade" data-delay="0.42" data-dur="0.9"></div>
+<div class="photo s6-photo framed" data-anim="zoom" data-delay="0.22" data-dur="1.2"><img class="amb" data-amb="zoom" data-amp=".045" src="assets/img/brush_scroll.jpg" alt="毛笔、砚台与摊开的字帖"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker " data-anim="fade" data-delay="0.25" data-dur="0.8"><span>天道酬勤</span><i></i><span>读书改变命运</span></div>
+<div class="essay s6-copy"><div class="brush-title s6-title"><span class="ch" data-anim="brush" data-delay="0.32" data-dur="0.95">天</span><span class="ch" data-anim="brush" data-delay="0.41" data-dur="0.95">道</span><span class="ch" data-anim="brush" data-delay="0.49" data-dur="0.95">酬</span><span class="ch" data-anim="brush" data-delay="0.57" data-dur="0.95">勤</span></div></div>
+<div class="essay s6-body"><p class="tblock " data-anim="blur" data-delay="0.62" data-dur="1.05">您说“天道酬勤，读书改变命运”，从前听来像一句现成的话；在这封信里，我才明白它是一个家从贫寒里<strong class="hl">一步一步走出来的路</strong>。今天我能坐在教室里安稳读书，脚下所踏的，原是祖辈和父辈用<strong class="hl-2">汗水与骨气</strong><strong class="hl">一寸一寸垫厚</strong>的土地。</p></div>
+<div class="s6-rule" data-anim="grow" data-delay="1.25" data-dur="0.9"></div>
+<div class="seal-wrap s6-seal" data-anim="stamp" data-delay="1.6" data-dur="0.75"><div class="seal">天道</div></div>
+<div class="foot-mark">见字如面</div><div class="page-no">06 <span>/ 20</span></div>
+<div class="dust" data-dust="16"></div>
+</div></section>
+<section class="slide paper" id="s07" data-enter="rise" data-enter-dur="0.95" data-hold="8.2" aria-label="四愿：手足同心，老者安康，少者进德，家风长存"><div class="scene">
+<div class="s7-lattice" aria-hidden="true"></div>
+<div class="s7-title">
+<span class="brush-line" aria-label="四愿"><span class="ch" data-anim="brush" data-delay="0.26" data-dur="0.95">四</span><span class="ch" data-anim="brush" data-delay="0.40" data-dur="0.95">愿</span></span>
+<span class="brush-line" aria-label="长存"><span class="ch" data-anim="brush" data-delay="0.48" data-dur="0.95">长</span><span class="ch" data-anim="brush" data-delay="0.62" data-dur="0.95">存</span></span>
+</div>
+<div class="seal-wrap s7-seal-vertical" data-anim="stamp" data-delay="1.35" data-dur="0.75"><div class="seal">四愿长存</div></div>
+<div class="s7-vertical-rule" data-anim="grow" data-axis="y" data-delay="1.45" data-dur="0.8"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker " data-anim="fade" data-delay="0.24" data-dur="0.8"><span>家书后半</span><i></i><span>四个愿望，万般牵挂</span></div>
+<div class="essay s7-copy s7-body">
+<p class="tblock " data-anim="blur" data-delay="0.38" data-dur="1.0">家书后半，大伯写了<strong class="hl">四个愿望</strong>：手足同心，老者安康，少者进德，家风长存。</p>
+<p class="tblock " data-anim="blur" data-delay="0.72" data-dur="1.0">四愿里，有对年长兄姊的牵挂，有对一家和睦的盼头，也有对<strong class="hl-2">我们这一辈</strong>的嘱托。</p>
+<p class="tblock " data-anim="rise" data-delay="1.04" data-dur="0.9">我读得最慢的，是<strong class="hl">“少者进德”</strong>那一段。</p>
+</div>
+<div class="s7-wishes">
+<div class="s7-wish" data-anim="stamp" data-delay="1.25" data-dur="0.7">同</div>
+<div class="s7-wish" data-anim="stamp" data-delay="1.38" data-dur="0.7">安</div>
+<div class="s7-wish-sep"></div>
+<div class="s7-wish" data-anim="stamp" data-delay="1.51" data-dur="0.7">德</div>
+<div class="s7-wish-sep"></div>
+<div class="s7-wish" data-anim="stamp" data-delay="1.64" data-dur="0.7">存</div>
+<div class="s7-wish-sep"></div>
+</div>
+<div class="s7-foot" data-anim="fade" data-delay="1.7">手足同心 · 老者安康 · 少者进德 · 家风长存</div>
+<div class="page-no">07 <span>/ 20</span></div>
+</div></section>
+<section class="slide dark" id="s08" data-enter="veil-left" data-enter-dur="0.95" data-hold="9.0" aria-label="少者进德：书要读好，人更要立得住"><div class="scene">
+<div class="photo s8-photo" data-anim="fade" data-delay="0.15" data-dur="1.3"><img class="amb" data-amb="zoom" data-amp=".05" src="assets/img/study_lamp.jpg" alt="暖灯下摊开的书与一支笔"></div>
+<div class="s8-shade overlay"></div>
+<div class="s8-glow amb" data-amb="pulse" data-amp=".07"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker gold" data-anim="fade" data-delay="0.24" data-dur="0.8"><span>少者进德</span><i></i><span>为学笃实，立身端方</span></div>
+<div class="essay s8-copy"><div class="brush-title s8-title"><span class="ch" data-anim="brush" data-delay="0.30" data-dur="0.9">少</span><span class="ch" data-anim="brush" data-delay="0.39" data-dur="0.9">者</span><span class="ch" data-anim="brush" data-delay="0.47" data-dur="0.9">进</span><span class="ch" data-anim="brush" data-delay="0.55" data-dur="0.9">德</span></div></div>
+<div class="essay s8-body">
+<p class="tblock " data-anim="blur" data-delay="0.52" data-dur="1.05">大伯没有先祝我们考高分，先说<strong class="hl">“为学笃实，立身端方”</strong>。读到<strong class="hl">“不慕浮华虚誉，不生怠惰骄矜”</strong>，我脸上有点发热。平时我为一分两分的高低欢喜或沮丧，为手机里的消息分神，把读书过成一张张试卷；您说<strong class="hl-2">“知有所为、有所不为”</strong>，像在轻轻提醒我：</p>
+<p class="tblock s8-last" data-anim="rise" data-delay="1.08" data-dur="0.95">书要读好，人更要立得住。</p>
+</div>
+<div class="s8-caption" data-anim="fade" data-delay="1.1">一盏灯，一本书 · 图片来自 Pexels</div>
+<div class="seal-wrap s8-seal" data-anim="stamp" data-delay="1.7" data-dur="0.75"><div class="seal">进德</div></div>
+<div class="page-no">08 <span>/ 20</span></div>
+<div class="dust" data-dust="16"></div>
+</div></section>
+<section class="slide dark" id="s09" data-enter="rise" data-enter-dur="0.95" data-hold="7.6" aria-label="既有根，也敢往前走"><div class="scene">
+<div class="s9-quote" aria-hidden="true">“</div>
+<div class="s9-medallion" data-anim="zoom" data-delay="0.45" data-dur="1.05">
+<div class="s9-ring r1"></div><div class="s9-ring r2"></div><div class="s9-ring r3"></div>
+<div class="s9-orbit amb" data-amb="spin" data-speed="3.2"><i></i><i></i><i></i></div>
+<div class="s9-core"><span>新</span></div>
+</div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker " data-anim="fade" data-delay="0.24" data-dur="0.8"><span>读信又一得</span><i></i><span>守正，创新</span></div>
+<div class="essay s9-copy">
+<p class="tblock s9-b1" data-anim="blur" data-delay="0.34" data-dur="1.0">还有<strong class="hl">“与时俱进，守正创新”</strong><strong class="hl">“存独立之见，修自强之能”</strong>，让我觉得大伯不只是怀念过去，您也在认真看<strong class="hl-2">我们的时代</strong>，希望我们</p>
+<p class="tblock s9-b2" data-anim="rise" data-delay="0.82" data-dur="0.95">既有根，也敢往前走。</p>
+</div>
+<div class="s9-rule" data-anim="grow" data-delay="1.25" data-dur="0.9"></div>
+<div class="s9-tag" data-anim="fade" data-delay="1.25">守正 · 创新</div>
+<div class="seal-wrap s9-seal" data-anim="stamp" data-delay="1.55" data-dur="0.75"><div class="seal">向新</div></div>
+<div class="foot-mark">见字如面</div><div class="page-no">09 <span>/ 20</span></div>
+<div class="dust" data-dust="20"></div>
+</div></section>
+<section class="slide paper" id="s10" data-enter="veil" data-enter-dur="0.95" data-hold="8.6" aria-label="后记：写下的是后记，藏不住的是挂念"><div class="scene">
+<div class="s10-postmark" data-anim="zoom" data-delay="0.45" data-dur="1.0" aria-hidden="true"><span class="pm">读</span><small>家书 · 二〇二七</small></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker " data-anim="fade" data-delay="0.24" data-dur="0.8"><span>后记</span><i></i><span>写给读信的人</span></div>
+<div class="brush-title s10-title"><span class="ch" data-anim="brush" data-delay="0.28" data-dur="0.95">后</span><span class="ch" data-anim="brush" data-delay="0.42" data-dur="0.95">记</span></div>
+<div class="s10-sub" data-anim="fade" data-delay="0.55" data-dur="0.9">多此一举，字字入心</div>
+<div class="essay s10-body">
+<p class="tblock " data-anim="blur" data-delay="0.4" data-dur="1.05">可读了后记，我心里却有些发酸。大伯写得那样平静：现在微信普及，<strong class="hl">几乎没有人写信了</strong>，“<strong class="hl-2">写了也未必有人看</strong>”；但又说，<strong class="hl">多此一举也无妨</strong>，只要有人看，而且<strong class="hl-2">看懂了</strong>，就算达到了目的。</p>
+<p class="tblock s10-last" data-anim="rise" data-delay="0.86" data-dur="0.95">您还说，这封信就像在群里发个红包，从某种意义来说，<strong class="hl-red-2">远比红包重要</strong>。</p>
+</div>
+<div class="s10-underline" data-anim="grow" data-delay="1.35" data-dur="0.9"></div>
+<div class="seal-wrap s10-seal" data-anim="stamp" data-delay="1.5" data-dur="0.75"><div class="seal">字字千钧</div></div>
+<div class="foot-mark">见字如面</div><div class="page-no">10 <span>/ 20</span></div>
+</div></section>
+<section class="slide dark" id="s11" data-enter="zoom" data-enter-dur="0.95" data-hold="8.4" aria-label="我算不上什么贤人，可这一次，我是真的读进去了"><div class="scene">
+<div class="s11-watermark" aria-hidden="true">读</div>
+<div class="photo s11-photo" data-anim="fade" data-delay="0.2" data-dur="1.35"><img class="amb" data-amb="zoom" data-amp=".05" src="assets/img/lantern_craft.jpg" alt="手艺人低头制作红色灯笼"></div>
+<div class="s11-shade overlay"></div>
+<div class="s11-glow amb" data-amb="pulse" data-amp=".07"></div>
+<div class="s11-rule" data-anim="grow" data-delay="0.25" data-dur="0.9"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker " data-anim="fade" data-delay="0.24" data-dur="0.8"><span>读懂</span><i></i><span>文字的分量</span></div>
+<div class="essay s11-copy">
+<p class="tblock s11-b1" data-anim="blur" data-delay="0.38" data-dur="1.05">您把家里几个<strong class="hl">读中学的晚辈</strong>放在心上，说以后高考要写作文，盼着我们<strong class="hl-2">回封信，先练练笔</strong>。读到这些，我盯着屏幕好一会儿，不知该说什么。您还提起<strong class="hl">孔子弟子三千、贤人七十二</strong>，说只要有人看懂了，便没有白写。</p>
+<p class="tblock s11-b2" data-anim="rise" data-delay="0.9" data-dur="0.95">大伯，我算不上什么贤人，可这一次，我是<strong class="hl-2">真的读进去了</strong>。</p>
+</div>
+<div class="s11-caption" data-anim="fade" data-delay="1.1">手作灯笼 · 图片来自 Pexels</div>
+<div class="seal-wrap s11-seal" data-anim="stamp" data-delay="1.6" data-dur="0.75"><div class="seal">读懂</div></div>
+<div class="page-no">11 <span>/ 20</span></div>
+<div class="dust" data-dust="16"></div>
+</div></section>
+<section class="slide paper" id="s12" data-enter="veil" data-enter-dur="0.95" data-hold="8.8" aria-label="最好的礼物，就是您这封信"><div class="scene">
+<div class="photo s12-photo" data-anim="fade" data-delay="0.1" data-dur="1.35"><img class="amb" data-amb="zoom" data-amp=".05" src="assets/img/grandma_envelope.jpg" alt="长辈把红包递到晚辈手中"></div>
+<div class="s12-shade overlay"></div>
+<div class="s12-edge" data-anim="grow" data-axis="y" data-delay="0.3" data-dur="1.1"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker " data-anim="fade" data-delay="0.24" data-dur="0.8"><span>回信</span><i></i><span>最好的礼物</span></div>
+<div class="essay s12-copy"><div class="brush-title s12-title"><span class="ch" data-anim="brush" data-delay="0.30" data-dur="0.9">最</span><span class="ch" data-anim="brush" data-delay="0.37" data-dur="0.9">好</span><span class="ch" data-anim="brush" data-delay="0.44" data-dur="0.9">的</span><span class="ch" data-anim="brush" data-delay="0.51" data-dur="0.9">礼</span><span class="ch" data-anim="brush" data-delay="0.58" data-dur="0.9">物</span></div></div>
+<div class="essay s12-body">
+<p class="tblock s12-quote" data-anim="blur" data-delay="0.45" data-dur="1.0">而在后记末尾，大伯又写：<strong class="hl-red-2">“我老了，没有什么价值了，尽量不给大家添麻烦。”</strong></p>
+<p class="tblock " data-anim="blur" data-delay="0.82" data-dur="1.0">大伯，<strong class="hl-red-2">您怎么会没有价值呢</strong>？您把先人的苦难、家族的来路、做人的规矩、对新时代的见识，一并写给我们。</p>
+<p class="tblock s12-strong" data-anim="rise" data-delay="1.16" data-dur="0.95">今年元旦，我收到的最好的礼物，就是您这封信。</p>
+</div>
+<div class="s12-credit" data-anim="fade" data-delay="1.1">红包里的牵挂 · 图片来自 Pexels</div>
+<div class="seal-wrap s12-seal" data-anim="stamp" data-delay="1.65" data-dur="0.75"><div class="seal">回信</div></div>
+<div class="page-no">12 <span>/ 20</span></div>
+</div></section>
+<section class="slide dark" id="s13" data-enter="door" data-enter-dur="0.95" data-hold="8.6" aria-label="哪里只是几句闲话"><div class="scene">
+<div class="s13-halo amb" data-amb="pulse" data-amp=".07"></div>
+<div class="photo s13-photo" data-anim="zoom" data-delay="0.28" data-dur="1.25"><img class="amb" data-amb="zoom" data-amp=".04" src="assets/img/lantern_fu.jpg" alt="挂在檐下的红灯笼，灯身贴着金色福字"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker " data-anim="fade" data-delay="0.24" data-dur="0.8"><span>一句反问</span><i></i><span>纸短，情长</span></div>
+<div class="essay s13-copy">
+<p class="tblock s13-b1" data-anim="blur" data-delay="0.36" data-dur="1.05">您自己在后记里说，<strong class="hl">只是作为族中长者写几句</strong>；可这几句，从先人说到后人，从旧岁说到新年，</p>
+<div class="brush-title s13-b2" aria-label="哪里只是几句闲话。" style="font-size:108px"><span class="ch" data-anim="brush" data-delay="0.95" data-dur="0.85">哪</span><span class="ch" data-anim="brush" data-delay="1.01" data-dur="0.85">里</span><span class="ch" data-anim="brush" data-delay="1.08" data-dur="0.85">只</span><span class="ch" data-anim="brush" data-delay="1.15" data-dur="0.85">是</span><span class="ch" data-anim="brush" data-delay="1.21" data-dur="0.85">几</span><span class="ch" data-anim="brush" data-delay="1.27" data-dur="0.85">句</span><span class="ch" data-anim="brush" data-delay="1.34" data-dur="0.85">闲</span><span class="ch" data-anim="brush" data-delay="1.41" data-dur="0.85">话</span><span class="ch" data-anim="brush" data-delay="1.47" data-dur="0.85">。</span></div>
+</div>
+<div class="seal-wrap s13-seal" data-anim="stamp" data-delay="1.75" data-dur="0.75"><div class="seal">珍重</div></div>
+<div class="foot-mark">见字如面</div><div class="page-no">13 <span>/ 20</span></div>
+<div class="dust" data-dust="20"></div>
+</div></section>
+<section class="slide paper" id="s14" data-enter="rise" data-enter-dur="0.95" data-hold="10.5" aria-label="家风就在我们家里：有人肯写，有人肯读，有人愿意照着去做"><div class="scene">
+<div class="s14-lattice" aria-hidden="true"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker " data-anim="fade" data-delay="0.24" data-dur="0.8"><span>家风</span><i></i><span>从祖辈，到我们</span></div>
+<div class="brush-title s14-title"><span class="ch" data-anim="brush" data-delay="0.28" data-dur="0.95">家</span><span class="ch" data-anim="brush" data-delay="0.42" data-dur="0.95">风</span></div>
+<div class="s14-orbit amb" data-amb="pulse" data-amp=".10" aria-hidden="true"></div>
+<div class="s14-essay">
+<p class="tblock s14-intro" data-anim="blur" data-delay="0.34" data-dur="1.0">以前我总觉得<strong class="hl">“家风”</strong>两个字很大，很远；读完信才知道，它<strong class="hl-2">就在我们家里</strong>：</p>
+<div class="s14-grid">
+<div class="s14-card" data-no="一" data-anim="rise" data-delay="0.66" data-dur="0.9"><p class="tblock " data-anim="blur" data-delay="0.35" data-dur="1.0">是<strong class="hl">祖辈</strong>在贫寒里不肯弯腰，</p></div>
+<div class="s14-card" data-no="二" data-anim="rise" data-delay="0.8" data-dur="0.9"><p class="tblock " data-anim="blur" data-delay="0.35" data-dur="1.0">是<strong class="hl">父辈</strong>攥着书本走出农田，</p></div>
+<div class="s14-card c3" data-no="三" data-anim="rise" data-delay="0.94" data-dur="0.9"><p class="tblock " data-anim="blur" data-delay="0.35" data-dur="1.0">是大伯在元旦这天，还愿意把一家人的<strong class="hl-2">来处和去处</strong>，一字一句<strong class="hl">写给后辈看</strong>。</p></div>
+</div>
+<div class="s14-bottom"><p class="tblock " data-anim="rise" data-delay="1.15" data-dur="1.0">您让家里的孩子上台表演，是想让他们<strong class="hl">练练胆量</strong>；您写这封信，是想让一家人除了饭桌上的热闹，还能<strong class="hl-2">彼此惦记</strong>。</p></div>
+</div>
+<div class="s14-rule" data-anim="grow" data-delay="1.4" data-dur="0.9"></div>
+<div class="foot-mark">见字如面</div><div class="page-no">14 <span>/ 20</span></div>
+</div></section>
+<section class="slide paper s15f" id="s15" data-enter="fade" data-enter-dur="0.95" data-hold="8.8" aria-label="所谓传承：有人肯写，有人肯读，也有人愿意照着去做"><div class="scene">
+<div class="s15f-photo" data-anim="fade" data-delay="0.12" data-dur="1.25"><img class="amb" data-amb="zoom" data-amp=".028" src="assets/img/family_group_private.jpg" alt="三十多位家人的合影：老人坐在前排，孩子们在两侧；背景横幅与对联上的姓名、日期已作模糊处理"><span class="s15f-caption" data-anim="fade" data-delay="1.1">一家人的合影 · 原照由家人提供 · 背景文字已作模糊处理</span></div>
+<div class="s15f-title" data-anim="rise" data-delay="0.3" data-dur="0.95">传承</div>
+<div class="s15f-rule" data-anim="grow" data-axis="y" data-delay="0.42" data-dur="1.0"></div>
+<div class="essay s15f-quote">
+<p class="tblock " data-anim="rise" data-delay="0.52" data-dur="0.86">所谓传承，</p>
+<p class="tblock " data-anim="rise" data-delay="0.68" data-dur="0.86">大概就是有人肯写，</p>
+<p class="tblock " data-anim="rise" data-delay="0.8400000000000001" data-dur="0.86">有人肯读，</p>
+<p class="tblock s15-tail" data-anim="rise" data-delay="1.0" data-dur="0.86">也有人愿意照着去做。</p>
+</div>
+<div class="foot-mark">见字如面</div><div class="page-no">15 <span>/ 20</span></div>
+</div></section>
+<section class="slide dark" id="s16" data-enter="zoom" data-enter-dur="1.0" data-hold="8.8" aria-label="信我读了，也读懂了"><div class="scene">
+<div class="scene s16-peak" style="position:absolute;inset:0;z-index:0" aria-hidden="true"></div>
+<div style="position:absolute;inset:0;z-index:2">
+<div class="photo s16-photo" data-anim="fade" data-delay="0.15" data-dur="1.35"><img class="amb" data-amb="zoom" data-amp=".045" src="assets/img/envelope_blossom.jpg" alt="手捧印着“吉祥如意”的红包，旁有红梅与春花"></div>
+<div class="s16-shade overlay"></div>
+</div>
+<div class="s16-glow amb" data-amb="pulse" data-amp=".07"></div>
+<div class="s16-rule" data-anim="grow" data-delay="0.25" data-dur="0.9"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker " data-anim="fade" data-delay="0.24" data-dur="0.8"><span>一封回信</span><i></i><span>见字如面</span></div>
+<div class="essay s16-copy">
+<p class="tblock s16-lead" data-anim="blur" data-delay="0.36" data-dur="1.05">大伯，您说盼我们回封信。我书读得还不够，大道理也讲不好，就想借这篇读后感，<strong class="hl">认认真真回您一声</strong>：</p>
+<div class="brush-block s16-brush" aria-label="信我读了，也读懂了。">
+<span class="brush-line"><span class="ch" data-anim="brush" data-delay="0.82" data-dur="0.82">信</span><span class="ch" data-anim="brush" data-delay="0.89" data-dur="0.82">我</span><span class="ch" data-anim="brush" data-delay="0.97" data-dur="0.82">读</span><span class="ch" data-anim="brush" data-delay="1.04" data-dur="0.82">了</span><span class="ch" data-anim="brush" data-delay="1.12" data-dur="0.82">，</span></span>
+<span class="brush-line"><span class="ch" data-anim="brush" data-delay="1.14" data-dur="0.82">也</span><span class="ch" data-anim="brush" data-delay="1.21" data-dur="0.82">读</span><span class="ch" data-anim="brush" data-delay="1.29" data-dur="0.82">懂</span><span class="ch" data-anim="brush" data-delay="1.36" data-dur="0.82">了</span><span class="ch" data-anim="brush" data-delay="1.44" data-dur="0.82">。</span></span>
+</div>
+</div>
+<div class="s16-caption" data-anim="fade" data-delay="1.25">红包 · 红梅 · 春意 · 图片来自 Pexels</div>
+<div class="seal-wrap s16-seal" data-anim="stamp" data-delay="1.9" data-dur="0.75"><div class="seal">回信</div></div>
+<div class="foot-mark">见字如面</div><div class="page-no">16 <span>/ 20</span></div>
+<div class="dust" data-dust="26"></div>
+</div></section>
+<section class="slide paper" id="s17" data-enter="veil" data-enter-dur="0.95" data-hold="8.6" aria-label="从今往后，把“少者进德”四个字记在心里"><div class="scene">
+<div class="s17-outline" aria-hidden="true"></div>
+<div class="photo s17-photo arch" data-anim="zoom" data-delay="0.3" data-dur="1.25"><img class="amb" data-amb="zoom" data-amp=".045" src="assets/img/student_reading.jpg" alt="教室里，一位女学生低头认真读书"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker " data-anim="fade" data-delay="0.24" data-dur="0.8"><span>从今往后</span><i></i><span>把“少者进德”记在心里</span></div>
+<div class="essay s17-copy"><div class="brush-title s17-title"><span class="ch" data-anim="brush" data-delay="0.30" data-dur="0.9">从</span><span class="ch" data-anim="brush" data-delay="0.39" data-dur="0.9">今</span><span class="ch" data-anim="brush" data-delay="0.47" data-dur="0.9">往</span><span class="ch" data-anim="brush" data-delay="0.55" data-dur="0.9">后</span></div></div>
+<div class="essay s17-body">
+<p class="tblock s17-first" data-anim="blur" data-delay="0.42" data-dur="1.0">从今往后，我想把<strong class="hl-red-2">“少者进德”</strong>四个字记在心里。</p>
+<p class="tblock " data-anim="blur" data-delay="0.78" data-dur="1.05">读书踏实一些，<strong class="hl">少跟人比分数</strong>；取得一点成绩，<strong class="hl">不急着声张</strong>；遇到不会的题，多想一想，<strong class="hl">不轻易绕开</strong>。上课有不懂的地方，<strong class="hl">不再装懂</strong>；考试没考好，也<strong class="hl">不只怨题难</strong>。</p>
+</div>
+<div class="s17-rule" data-anim="grow" data-delay="1.3" data-dur="0.9"></div>
+<div class="s17-caption" data-anim="fade" data-delay="1.15">回到书桌 · 图片来自 Pexels</div>
+<div class="seal-wrap s17-seal" data-anim="stamp" data-delay="1.55" data-dur="0.75"><div class="seal">进德</div></div>
+<div class="foot-mark">见字如面</div><div class="page-no">17 <span>/ 20</span></div>
+</div></section>
+<section class="slide paper" id="s18" data-enter="rise" data-enter-dur="0.95" data-hold="8.8" aria-label="往这个方向走：从今天起，一点一点去做"><div class="scene">
+<div class="s18-outline" aria-hidden="true"></div>
+<div class="photo s18-photo arch" data-anim="zoom" data-delay="0.3" data-dur="1.25"><img class="amb" data-amb="zoom" data-amp=".04" src="assets/img/elderly_couple.jpg" alt="一对长辈相视微笑，历经岁月仍彼此陪伴"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker " data-anim="fade" data-delay="0.24" data-dur="0.8"><span>一步，再一步</span><i></i><span>往这个方向走</span></div>
+<div class="essay s18-copy"><div class="brush-title s18-title"><span class="ch" data-anim="brush" data-delay="0.30" data-dur="0.9">往</span><span class="ch" data-anim="brush" data-delay="0.38" data-dur="0.9">这</span><span class="ch" data-anim="brush" data-delay="0.45" data-dur="0.9">个</span><span class="ch" data-anim="brush" data-delay="0.52" data-dur="0.9">方</span><span class="ch" data-anim="brush" data-delay="0.60" data-dur="0.9">向</span><span class="ch" data-anim="brush" data-delay="0.68" data-dur="0.9">走</span></div></div>
+<div class="essay s18-body">
+<p class="tblock " data-anim="blur" data-delay="0.44" data-dur="1.05">对长辈<strong class="hl">多一点耐心</strong>，对同辈<strong class="hl">多一点体谅</strong>。时代变化快，我也要学着跟上去，但<strong class="hl-2">不盲从</strong>，<strong class="hl">不丢了自己的判断</strong>。我知道这不容易，也不敢说大话；但既然大伯把话写给了我们，</p>
+<p class="tblock s18-last" data-anim="rise" data-delay="0.94" data-dur="0.95">我总该从今天起，往这个方向走。</p>
+</div>
+<div class="s18-rule" data-anim="grow" data-delay="1.35" data-dur="0.9"></div>
+<div class="s18-credit" data-anim="fade" data-delay="1.15">岁月的模样 · 图片来自 Pexels</div>
+<div class="seal-wrap s18-seal" data-anim="stamp" data-delay="1.6" data-dur="0.75"><div class="seal">力行</div></div>
+<div class="page-no">18 <span>/ 20</span></div>
+</div></section>
+<section class="slide dark" id="s19" data-enter="curtain" data-enter-dur="0.95" data-hold="8.8" aria-label="春信已临：带着根，慢慢长"><div class="scene">
+<div class="photo s19-photo" data-anim="fade" data-delay="0.18" data-dur="1.35"><img class="amb" data-amb="zoom" data-amp=".05" src="assets/img/plum_blossom.jpg" alt="深色枝头绽开红梅，春天的消息已到"></div>
+<div class="s19-shade overlay"></div>
+<div class="s19-glow amb" data-amb="pulse" data-amp=".07"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker " data-anim="fade" data-delay="0.24" data-dur="0.8"><span>春信</span><i></i><span>新岁启封</span></div>
+<div class="essay s19-copy"><div class="brush-title s19-title"><span class="ch" data-anim="brush" data-delay="0.30" data-dur="0.9">春</span><span class="ch" data-anim="brush" data-delay="0.39" data-dur="0.9">信</span><span class="ch" data-anim="brush" data-delay="0.47" data-dur="0.9">已</span><span class="ch" data-anim="brush" data-delay="0.55" data-dur="0.9">临</span></div></div>
+<div class="essay s19-body">
+<p class="tblock " data-anim="blur" data-delay="0.4" data-dur="1.0">信的末尾，大伯写下<strong class="hl">“寒梅初绽，春信已临”</strong>，又愿我们<strong class="hl-2">“少者长进，似春苗之日盛”</strong>。</p>
+<p class="tblock s19-mid" data-anim="rise" data-delay="0.82" data-dur="0.95">今天是元旦，新的一年才翻开第一页；我也愿自己像那株春苗，带着根，慢慢长。</p>
+<p class="tblock s19-end" data-anim="blur" data-delay="1.12" data-dur="1.0">祝大伯元旦快乐，<strong class="hl">身体康健，心里常安</strong>；也愿我们一大家子，新的一年都<strong class="hl-2">平平安安，常来常往</strong>。</p>
+</div>
+<div class="s19-credit" data-anim="fade" data-delay="1.1">寒梅报春 · 图片来自 Pexels</div>
+<div class="seal-wrap s19-seal" data-anim="stamp" data-delay="1.7" data-dur="0.75"><div class="seal">春信</div></div>
+<div class="page-no">19 <span>/ 20</span></div>
+<div class="dust" data-dust="24"></div>
+</div></section>
+<section class="slide dark s20" id="s20" data-enter="zoom" data-enter-dur="1.05" data-hold="9.5" aria-label="这封回信，请您收下。"><div class="scene">
+<div class="bgfill" data-anim="fade" data-delay="0" data-dur="1.3"><img class="amb" data-amb="zoom" data-amp=".06" src="assets/img/fireworks.jpg" alt="夜空中盛放的烟花"></div>
+<div class="s20-shade overlay"></div>
+<div class="s20-glow amb" data-amb="pulse" data-amp=".07"></div>
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="kicker s20-kicker" data-anim="fade" data-delay="0.24" data-dur="0.8"><span>尾声</span><i></i><span>纸短情长</span></div>
+<div class="essay s20-copy">
+<div class="brush-title s20-title" style="flex-direction:column;align-items:center" aria-label="这封回信，请您收下。">
+<span class="brush-line"><span class="ch" data-anim="brush" data-delay="0.36" data-dur="0.9">这</span><span class="ch" data-anim="brush" data-delay="0.45" data-dur="0.9">封</span><span class="ch" data-anim="brush" data-delay="0.54" data-dur="0.9">回</span><span class="ch" data-anim="brush" data-delay="0.63" data-dur="0.9">信</span><span class="ch" data-anim="brush" data-delay="0.72" data-dur="0.9">，</span></span>
+<span class="brush-line"><span class="ch" data-anim="brush" data-delay="0.76" data-dur="0.9">请</span><span class="ch" data-anim="brush" data-delay="0.85" data-dur="0.9">您</span><span class="ch" data-anim="brush" data-delay="0.94" data-dur="0.9">收</span><span class="ch" data-anim="brush" data-delay="1.03" data-dur="0.9">下</span><span class="ch" data-anim="brush" data-delay="1.12" data-dur="0.9">。</span></span>
+</div>
+</div>
+<div class="s20-rule" data-anim="grow" data-delay="1.35" data-dur="0.9"></div>
+<p class="s20-sign" data-anim="rise" data-delay="1.5" data-dur="0.9"><span>纸短情长</span><span>·</span><span>岁岁安康</span></p>
+<div class="seal-wrap s20-seal" data-anim="stamp" data-delay="1.78" data-dur="0.75"><div class="seal">春信</div></div>
+<p class="s20-credit" data-anim="fade" data-delay="1.9" data-dur="0.9">文字节选 · 人物照片由家人提供 · 其他图片素材来自 Pexels</p>
+<div class="page-no">20 <span>/ 20</span></div>
+<div class="dust" data-dust="32"></div>
+</div></section>
+  </div>
+  <nav class="deck-controls" id="deckControls" aria-label="阅读控制">
+    <button class="ctrl-btn" id="btnPrev" type="button" title="上一页" aria-label="上一页">←</button>
+    <span class="ctrl-count" id="slideCounter" aria-live="off">01 / 20</span>
+    <button class="ctrl-btn" id="btnNext" type="button" title="下一页" aria-label="下一页">→</button>
+    <button class="ctrl-btn" id="btnMusic" type="button" aria-pressed="true" aria-label="背景音乐" title="背景音乐开关">音乐</button>
+    <button class="ctrl-btn" id="btnFull" type="button" title="全屏" aria-label="全屏">全屏</button>
+    <span class="ctrl-progress" aria-hidden="true"><b id="progressFill"></b></span>
+  </nav>
+</div>
+<audio id="bgm" loop preload="none" src="assets/audio/river_flows_in_you.mp3"></audio>
+<script>
+/* ============================================================
+   见字如面 · 家书动态演示 — 控制器
+   全片时间轴 + 逐帧插值动效；支持自动放映、键盘、滚轮、触摸、编辑
+   ============================================================ */
+(() => {
+  'use strict';
+
+  /* ---------- 动效工具 ---------- */
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const easeOutCubic = p => 1 - Math.pow(1 - p, 3);
+  const easeInCubic = p => p * p * p;
+  const easeInOutCubic = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const easeOutBack = p => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+  const rng = seed => { let s = seed % 2147483647; if (s <= 0) s += 2147483646; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+
+  class SlidePresentation {
+    constructor() {
+      this.slides = Array.from(document.querySelectorAll('.slide'));
+      this.N = this.slides.length;
+      this.stage = document.getElementById('deckStage');
+      this.viewport = document.querySelector('.deck-viewport');
+      this.controls = document.getElementById('deckControls');
+      const els = id => document.getElementById(id);
+      this.buttons = {
+        prev: els('btnPrev'), next: els('btnNext'), auto: els('btnAuto'), edit: els('btnEdit'),
+        save: els('btnSaveHtml'), full: els('btnFull'), counter: els('slideCounter'), progress: els('progressFill')
+      };
+      this.currentIndex = 0;
+      this.manualElapsed = 0;
+      this.prevIndex = null;
+      this.autoPlay = false;
+      this.frozen = false;
+      this.editing = false;
+      this.autoPlayBaseT = 0;
+      this.autoPlayBaseWall = 0;
+      this.lastWheel = 0;
+      this.lastTouch = 0;
+      this.EDIT_KEY = 'letterDeckEdits_v1';
+      this.editStore = {};
+
+      /* 每页时间轴：入场 + 停留（以阅读节奏估算） */
+      let acc = 0;
+      this.timeline = this.slides.map((s, i) => {
+        const enter = parseFloat(s.dataset.enterDur || '0.95');
+        const hold = parseFloat(s.dataset.hold || '7');
+        const start = acc;
+        acc += enter + hold;
+        return { start, enter, hold, end: acc };
+      });
+      this.total = acc;
+
+      this.setupStage();
+      this.setupDust();
+      this.setupEditing();
+      this.setupEvents();
+      this.updateButtons();
+      this.manualStart = performance.now();
+      this.renderManualAt(0);
+      this.fitStage();
+      this.showControls();
+      this.loop = this.loop.bind(this);
+      requestAnimationFrame(this.loop);
+    }
+
+    /* ---------- 固定 16:9 舞台缩放 ---------- */
+    setupStage() {
+      this.fitStage = () => {
+        const vw = window.innerWidth, vh = window.innerHeight;
+        // 手机横屏/矮窗口：给底部控件留出一条带，避免控件压住页面下沿的落款
+        const reserve = (vw <= 950 && vh <= 500) ? 64 : 0;
+        const availH = Math.max(160, vh - reserve);
+        const factor = Math.min(vw / 1920, availH / 1080);
+        const x = (vw - 1920 * factor) / 2;
+        const y = (availH - 1080 * factor) / 2;
+        this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+      };
+      window.addEventListener('resize', this.fitStage);
+    }
+
+    /* ---------- 入场转场 ---------- */
+    enterScene(slide, lt, dur) {
+      const scene = slide.querySelector('.scene');
+      const p = easeOutCubic(clamp(lt / dur));
+      const mode = slide.dataset.enter || 'rise';
+      let opacity = p, transform = 'none', filter = 'none', clip = '';
+      if (mode === 'zoom') {
+        opacity = p; transform = `scale(${1.055 - 0.055 * p})`; filter = p < 1 ? `blur(${(1 - p) * 11}px)` : 'none';
+      } else if (mode === 'rise') {
+        opacity = p; transform = `translate3d(0,${(1 - p) * 30}px,0) scale(${1.016 - 0.016 * p})`; filter = p < 1 ? `blur(${(1 - p) * 5}px)` : 'none';
+      } else if (mode === 'veil') {
+        opacity = 1; transform = `scale(${1.024 - 0.024 * p})`; clip = p < 1 ? `inset(0 ${(1 - p) * 100}% 0 0)` : '';
+      } else if (mode === 'veil-left') {
+        opacity = 1; transform = `scale(${1.024 - 0.024 * p})`; clip = p < 1 ? `inset(0 0 0 ${(1 - p) * 100}%)` : '';
+      } else if (mode === 'curtain') {
+        opacity = 1; transform = `scale(${1.03 - 0.03 * p})`; clip = p < 1 ? `inset(${(1 - p) * 50}% 0 ${(1 - p) * 50}% 0)` : '';
+      } else if (mode === 'door') {
+        opacity = 1; transform = `scale(${1.026 - 0.026 * p})`; clip = p < 1 ? `inset(0 ${(1 - p) * 50}% 0 ${(1 - p) * 50}%)` : '';
+      } else if (mode === 'slide-left') {
+        opacity = p; transform = `translate3d(${(1 - p) * 70}px,0,0)`; filter = p < 1 ? `blur(${(1 - p) * 7}px)` : 'none';
+      } else {
+        opacity = p; transform = `translate3d(${(1 - p) * -70}px,0,0)`; filter = p < 1 ? `blur(${(1 - p) * 7}px)` : 'none';
+      }
+      scene.style.opacity = String(opacity);
+      scene.style.transform = transform;
+      scene.style.filter = filter === 'none' ? '' : filter;
+      scene.style.clipPath = clip;
+      scene.style.webkitClipPath = clip;
+    }
+
+    exitScene(slide, prog) {
+      const scene = slide.querySelector('.scene');
+      const p = easeInOutCubic(clamp(prog));
+      scene.style.clipPath = '';
+      scene.style.webkitClipPath = '';
+      scene.style.opacity = String(1 - easeInCubic(clamp(prog)) * 1.0);
+      scene.style.transform = `translate3d(0,${-14 * p}px,0) scale(${1 + 0.025 * p})`;
+      scene.style.filter = prog < 1 ? `blur(${p * 4.5}px)` : 'none';
+    }
+
+    /* ---------- 文字与元素动效 ---------- */
+    animateElement(el, t) {
+      const type = el.dataset.anim || 'rise';
+      const delay = parseFloat(el.dataset.delay || '0');
+      const dur = parseFloat(el.dataset.dur || '0.9');
+      const raw = clamp((t - delay) / dur);
+      const p = easeOutCubic(raw);
+      let opacity = p, transform = 'none', filter = '', clip = '';
+      let useClip = false;
+
+      switch (type) {
+        case 'fade':
+          opacity = p;
+          break;
+        case 'rise':
+          opacity = p;
+          transform = `translate3d(0,${(1 - p) * 36}px,0)`;
+          break;
+        case 'blur':
+          opacity = clamp(raw * 1.18);
+          transform = `translate3d(0,${(1 - p) * 24}px,0)`;
+          if (raw < 1) filter = `blur(${(1 - p) * 13}px)`;
+          break;
+        case 'left':
+          opacity = p;
+          transform = `translate3d(${(1 - p) * -58}px,0,0)`;
+          break;
+        case 'right':
+          opacity = p;
+          transform = `translate3d(${(1 - p) * 58}px,0,0)`;
+          break;
+        case 'zoom':
+          opacity = p;
+          transform = `scale(${0.86 + 0.14 * p})`;
+          break;
+        case 'stamp': {
+          opacity = clamp(raw * 2.4);
+          const s = 0.62 + 0.38 * easeOutBack(raw);
+          transform = `scale(${s}) rotate(${(1 - raw) * -11}deg)`;
+          break;
+        }
+        case 'brush':
+          opacity = clamp(raw * 2.6);
+          transform = raw < 1 ? `translate3d(0,${(1 - p) * 20}px,0) scale(${1.07 - 0.07 * p})` : 'none';
+          if (raw < 1) { filter = `blur(${(1 - p) * 10}px)`; clip = `inset(-14% ${(1 - p) * 100}% -14% 0)`; useClip = true; }
+          break;
+        case 'brush-v':
+          opacity = clamp(raw * 2.6);
+          transform = raw < 1 ? `translate3d(0,${(1 - p) * 20}px,0) scale(${1.05 - 0.05 * p})` : 'none';
+          if (raw < 1) { filter = `blur(${(1 - p) * 9}px)`; clip = `inset(0 -14% ${(1 - p) * 100}% -14%)`; useClip = true; }
+          break;
+        case 'grow': {
+          const axis = el.dataset.axis || 'x';
+          opacity = clamp(raw * 2.5);
+          if (axis === 'y') {
+            transform = `scaleY(${p})`;
+            el.style.transformOrigin = el.dataset.origin === 'bottom' ? 'center bottom' : 'center top';
+          } else {
+            transform = `scaleX(${p})`;
+            el.style.transformOrigin = el.dataset.origin === 'right' ? 'right center' : 'left center';
+          }
+          break;
+        }
+        case 'mask':
+          opacity = 1; useClip = true;
+          transform = raw < 1 ? `scale(${1.035 - 0.035 * p})` : 'none';
+          if (raw < 1) clip = `inset(0 ${(1 - p) * 100}% 0 0)`;
+          break;
+        case 'mask-left':
+          opacity = 1; useClip = true;
+          transform = raw < 1 ? `scale(${1.035 - 0.035 * p})` : 'none';
+          if (raw < 1) clip = `inset(0 0 0 ${(1 - p) * 100}%)`;
+          break;
+        case 'mask-up':
+          opacity = 1; useClip = true;
+          transform = raw < 1 ? `scale(${1.035 - 0.035 * p})` : 'none';
+          if (raw < 1) clip = `inset(${(1 - p) * 100}% 0 0 0)`;
+          break;
+        default:
+          opacity = p; transform = `translate3d(0,${(1 - p) * 30}px,0)`;
+      }
+      el.style.opacity = String(opacity);
+      el.style.transform = transform;
+      el.style.filter = filter;
+      el.style.webkitFilter = filter;
+      if (useClip) {
+        el.style.clipPath = clip;
+        el.style.webkitClipPath = clip;
+      } else {
+        el.style.clipPath = '';
+        el.style.webkitClipPath = '';
+      }
+    }
+
+    /* ---------- 环境微动效 ---------- */
+    animateAmbient(slide, t) {
+      for (const el of slide.querySelectorAll('.amb')) {
+        const mode = el.dataset.amb || 'zoom';
+        const amp = parseFloat(el.dataset.amp || '0.05');
+        if (mode === 'zoom') {
+          const p = easeOutCubic(clamp(t / 14));
+          el.style.transform = `scale(${1 + amp * p}) translate3d(0,${(el.dataset.driftY ? parseFloat(el.dataset.driftY) : 0) * p}px,0)`;
+        } else if (mode === 'drift') {
+          const phase = parseFloat(el.dataset.phase || '0');
+          el.style.transform = `translate3d(${Math.sin(t * 0.35 + phase) * amp * 100}px,${Math.cos(t * 0.29 + phase) * amp * 55}px,0)`;
+        } else if (mode === 'spin') {
+          el.style.transform = `rotate(${t * parseFloat(el.dataset.speed || '4')}deg)`;
+        } else if (mode === 'pulse') {
+          const s = 1 + amp * (0.5 + 0.5 * Math.sin(t * 1.25));
+          el.style.transform = `scale(${s})`;
+          el.style.opacity = String(0.78 + 0.22 * (0.5 + 0.5 * Math.sin(t * 1.25 + 0.8)));
+        }
+      }
+    }
+
+    setupDust() {
+      this.slides.forEach((slide, si) => {
+        const box = slide.querySelector('.dust');
+        if (!box) return;
+        const count = parseInt(box.dataset.dust || '18', 10);
+        if (!count) return;
+        const r = rng(9137 + si * 131);
+        box.innerHTML = '';
+        const parts = [];
+        for (let i = 0; i < count; i++) {
+          const s = document.createElement('i');
+          const size = 2.2 + r() * 6.5;
+          s.style.width = size.toFixed(1) + 'px';
+          s.style.height = size.toFixed(1) + 'px';
+          s.style.left = (r() * 100).toFixed(2) + '%';
+          s.style.top = '0px';
+          const item = { el: s, x: (r() * 100), y0: r() * 1120, speed: 8 + r() * 20, drift: 12 + r() * 26, phase: r() * Math.PI * 2, alpha: 0.18 + r() * 0.52, size };
+          parts.push(item);
+          box.appendChild(s);
+        }
+        slide._dust = parts;
+      });
+    }
+
+    animateDust(slide, t) {
+      if (!slide._dust) return;
+      for (const p of slide._dust) {
+        const yy = ((p.y0 - t * p.speed) % 1160 + 1160) % 1160 - 40;
+        const xx = Math.sin(t * 0.45 + p.phase) * p.drift;
+        const tw = 0.56 + 0.44 * Math.sin(t * 0.9 + p.phase * 2.3);
+        p.el.style.transform = `translate3d(${xx.toFixed(1)}px,${yy.toFixed(1)}px,0)`;
+        p.el.style.opacity = (p.alpha * tw).toFixed(3);
+      }
+    }
+
+    /* ---------- 渲染：按时间轴自动模式 ---------- */
+    indexAt(t) {
+      let idx = 0;
+      for (let i = 0; i < this.N; i++) {
+        if (t >= this.timeline[i].start) idx = i; else break;
+      }
+      return idx;
+    }
+
+    renderTimelineAt(t) {
+      const idx = this.indexAt(t);
+      const lt = t - this.timeline[idx].start;
+      this.currentIndex = idx;
+      this.applySlideState(idx, lt, idx - 1);
+      const slide = this.slides[idx];
+      this.enterScene(slide, lt, this.timeline[idx].enter);
+      for (const el of slide.querySelectorAll('[data-anim]')) this.animateElement(el, lt);
+      this.animateAmbient(slide, lt);
+      this.animateDust(slide, lt);
+      this.updateUI(idx, t);
+    }
+
+    /* ---------- 渲染：手动模式 ---------- */
+    renderManualAt(e) {
+      const idx = this.currentIndex;
+      this.manualElapsed = e;
+      const info = this.timeline[idx];
+      this.applySlideState(idx, e, this.prevIndex);
+      const slide = this.slides[idx];
+      this.enterScene(slide, e, info.enter);
+      for (const el of slide.querySelectorAll('[data-anim]')) this.animateElement(el, e);
+      this.animateAmbient(slide, e);
+      this.animateDust(slide, e);
+      if (this.prevIndex !== null && this.prevIndex >= 0) {
+        if (e < info.enter) {
+          this.exitScene(this.slides[this.prevIndex], e / info.enter);
+        } else {
+          this.slides[this.prevIndex].classList.remove('leaving');
+          this.prevIndex = null;
+        }
+      }
+      this.updateUI(idx, info.start + Math.min(e, info.enter + info.hold));
+    }
+
+    applySlideState(idx, lt, prevIdx) {
+      const showPrev = prevIdx !== null && prevIdx >= 0 && prevIdx !== idx && lt < this.timeline[idx].enter;
+      this.slides.forEach((s, i) => {
+        if (i === idx) {
+          s.classList.add('active', 'visible');
+          s.classList.remove('leaving');
+          s.style.zIndex = '3';
+        } else if (showPrev && i === prevIdx) {
+          s.classList.remove('active', 'visible');
+          s.classList.add('leaving');
+          s.style.zIndex = '1';
+        } else {
+          s.classList.remove('active', 'visible', 'leaving');
+          s.style.zIndex = '';
+        }
+      });
+      if (!showPrev) {
+        this.slides.forEach((s, i) => { if (i !== idx) s.classList.remove('leaving'); });
+      }
+    }
+
+    updateUI(idx, tAbs) {
+      if (this.buttons.counter) this.buttons.counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(this.N).padStart(2, '0')}`;
+      if (this.buttons.progress) this.buttons.progress.style.width = (clamp(tAbs / this.total) * 100).toFixed(2) + '%';
+      if (this.buttons.prev) this.buttons.prev.disabled = idx === 0;
+      if (this.buttons.next) this.buttons.next.disabled = idx === this.N - 1;
+    }
+
+    updateButtons() {
+      const b = this.buttons;
+      if (b.auto) {
+        b.auto.textContent = this.autoPlay ? '暂停自动' : '自动放映';
+        b.auto.classList.toggle('active', this.autoPlay);
+        b.auto.setAttribute('aria-pressed', String(this.autoPlay));
+      }
+      if (b.edit) {
+        b.edit.textContent = this.editing ? '完成编辑' : '编辑';
+        b.edit.classList.toggle('active', this.editing);
+        b.edit.setAttribute('aria-pressed', String(this.editing));
+      }
+      if (b.save) b.save.style.display = this.editing ? '' : 'none';
+    }
+
+    /* ---------- 主导航 ---------- */
+    next() {
+      if (this.editing) return;
+      if (this.currentIndex >= this.N - 1) return;
+      this.goTo(this.currentIndex + 1);
+    }
+
+    prev() {
+      if (this.editing) return;
+      if (this.currentIndex <= 0) return;
+      this.goTo(this.currentIndex - 1);
+    }
+
+    goTo(idx, restart = false) {
+      idx = clamp(idx, 0, this.N - 1);
+      if (idx === this.currentIndex && !restart) return;
+      const from = this.currentIndex;
+      this.autoPlay = false;
+      this.prevIndex = (idx === from + 1) ? from : null;
+      if (idx === from) this.prevIndex = null;
+      this.currentIndex = idx;
+      this.manualElapsed = 0;
+      this.manualStart = performance.now();
+      this.slides.forEach(s => s.classList.remove('leaving'));
+      this.renderManualAt(0);
+      this.updateButtons();
+      this.showControls();
+    }
+
+    toggleAutoplay() {
+      if (this.editing) this.toggleEdit();
+      if (!this.autoPlay) {
+        // 若在末页已结束，回到封面重新开始
+        const info = this.timeline[this.currentIndex];
+        if (this.currentIndex === this.N - 1 && this.manualElapsed >= info.enter + info.hold - 0.1) {
+          this.currentIndex = 0; this.manualElapsed = 0; this.prevIndex = null;
+          this.slides.forEach(s => s.classList.remove('leaving'));
+        }
+        this.prevIndex = null;
+        this.slides.forEach(s => { if (!s.classList.contains('active')) s.classList.remove('leaving'); });
+        let t = this.timeline[this.currentIndex].start + this.manualElapsed;
+        const cur = this.timeline[this.currentIndex];
+        if (t >= cur.start + cur.enter + cur.hold - 0.08) t = cur.start;
+        this.autoPlay = true;
+        this.autoPlayBaseT = t;
+        this.autoPlayBaseWall = performance.now();
+        this.renderTimelineAt(t);
+      } else {
+        this.autoPlay = false;
+        const idx = this.currentIndex;
+        const e = Math.max(0, this.autoPlayBaseT + (performance.now() - this.autoPlayBaseWall) / 1000 - this.timeline[idx].start);
+        this.manualElapsed = e;
+        this.manualStart = performance.now() - e * 1000;
+        this.prevIndex = null;
+        this.slides.forEach(s => s.classList.remove('leaving'));
+        this.renderManualAt(e);
+      }
+      this.updateButtons();
+      this.showControls();
+    }
+
+    loop() {
+      if (!this.frozen) {
+        const now = performance.now();
+        if (this.autoPlay) {
+          let t = this.autoPlayBaseT + (now - this.autoPlayBaseWall) / 1000;
+          if (t >= this.total) {
+            // 收束在末页，继续保留末页的粒子与微光
+            this.autoPlay = false;
+            this.currentIndex = this.N - 1;
+            const info = this.timeline[this.currentIndex];
+            const e = info.enter + info.hold + (t - this.total);
+            this.manualElapsed = e;
+            this.manualStart = now - e * 1000;
+            this.prevIndex = null;
+            this.slides.forEach(s => s.classList.remove('leaving'));
+            this.renderManualAt(e);
+            this.updateButtons();
+          } else {
+            this.renderTimelineAt(t);
+          }
+        } else {
+          const e = (now - this.manualStart) / 1000;
+          this.renderManualAt(e);
+        }
+      }
+      requestAnimationFrame(this.loop);
+    }
+
+    /* ---------- 事件绑定 ---------- */
+    setupEvents() {
+      const b = this.buttons;
+      if (b.prev) b.prev.addEventListener('click', e => { e.stopPropagation(); this.prev(); });
+      if (b.next) b.next.addEventListener('click', e => { e.stopPropagation(); this.next(); });
+      if (b.auto) b.auto.addEventListener('click', e => { e.stopPropagation(); this.toggleAutoplay(); });
+      if (b.edit) b.edit.addEventListener('click', e => { e.stopPropagation(); this.toggleEdit(); });
+      if (b.save) b.save.addEventListener('click', e => { e.stopPropagation(); this.saveHtmlCopy(); });
+      if (b.full) b.full.addEventListener('click', e => { e.stopPropagation(); this.toggleFullscreen(); });
+      if (b.controls) { b.controls.addEventListener('mouseenter', () => { b.controls.classList.remove('idle'); }); }
+      document.addEventListener('mousemove', () => this.showControls());
+      document.addEventListener('pointerdown', () => this.showControls());
+
+      window.addEventListener('keydown', e => {
+        const tgt = e.target;
+        if (tgt && tgt.isContentEditable) {
+          if (e.key === 'Escape') { e.preventDefault(); this.toggleEdit(); }
+          return;
+        }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const k = e.key;
+        if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); this.next(); }
+        else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); this.prev(); }
+        else if (k === 'Home') { e.preventDefault(); this.goTo(0); }
+        else if (k === 'End') { e.preventDefault(); this.goTo(this.N - 1); }
+        else if (k === 'a' || k === 'A') { e.preventDefault(); this.toggleAutoplay(); }
+        else if (k === 'e' || k === 'E') { e.preventDefault(); this.toggleEdit(); }
+        else if (k === 'f' || k === 'F') { e.preventDefault(); this.toggleFullscreen(); }
+        else if (k === 'Escape') {
+          if (document.fullscreenElement) document.exitFullscreen && document.exitFullscreen();
+        }
+      });
+
+      // 滚轮翻页（节流）
+      window.addEventListener('wheel', e => {
+        if (this.editing) return;
+        const now = performance.now();
+        if (now - this.lastWheel < 950) return;
+        if (Math.abs(e.deltaY) < 18) return;
+        this.lastWheel = now;
+        if (e.deltaY > 0) this.next(); else this.prev();
+      }, { passive: true });
+
+      // 触摸滑动
+      let tsX = null, tsY = null;
+      this.viewport.addEventListener('touchstart', e => {
+        if (this.editing || e.touches.length !== 1) { tsX = null; return; }
+        tsX = e.touches[0].clientX; tsY = e.touches[0].clientY;
+      }, { passive: true });
+      this.viewport.addEventListener('touchend', e => {
+        if (tsX === null || this.editing) return;
+        const tt = e.changedTouches[0]; const dx = tt.clientX - tsX, dy = tt.clientY - tsY;
+        tsX = null; this.lastTouch = performance.now();
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) { if (dx < 0) this.next(); else this.prev(); }
+      }, { passive: true });
+
+      // 点击左右边缘翻页（编辑模式关闭）
+      this.viewport.addEventListener('click', e => {
+        if (this.editing) return;
+        if (performance.now() - this.lastTouch < 700) return;
+        if (e.target.closest('.deck-controls,button,a,[contenteditable]')) return;
+        const x = e.clientX / window.innerWidth;
+        if (x > 0.80) this.next(); else if (x < 0.20) this.prev();
+      });
+
+      // 编辑浮层入口：悬停 400ms 显示
+      const hotzone = document.getElementById('editHotzone');
+      const editToggle = document.getElementById('editToggle');
+      this.editToggle = editToggle;
+      let hoverTimer = null, leaveTimer = null;
+      if (hotzone && editToggle) {
+        hotzone.addEventListener('mouseenter', () => { clearTimeout(leaveTimer); hoverTimer = setTimeout(() => editToggle.classList.add('show'), 400); });
+        hotzone.addEventListener('mouseleave', () => { clearTimeout(hoverTimer); leaveTimer = setTimeout(() => { if (!this.editing) editToggle.classList.remove('show'); }, 400); });
+        editToggle.addEventListener('mouseenter', () => clearTimeout(leaveTimer));
+        editToggle.addEventListener('mouseleave', () => { if (!this.editing) editToggle.classList.remove('show'); });
+        editToggle.addEventListener('click', e => { e.stopPropagation(); this.toggleEdit(); });
+      }
+
+      // 页面切走再回来，避免动画瞬间跳转
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) return;
+        if (this.autoPlay) this.autoPlayBaseWall = performance.now();
+        else this.manualStart = performance.now() - this.manualElapsed * 1000;
+      });
+    }
+
+    showControls() {
+      if (!this.controls) return;
+      this.controls.classList.remove('idle');
+      clearTimeout(this._idleTimer);
+      this._idleTimer = setTimeout(() => {
+        if (this.autoPlay) this.controls.classList.add('idle');
+      }, 3200);
+    }
+
+    toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        const el = document.documentElement;
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      } else if (document.exitFullscreen) document.exitFullscreen();
+    }
+
+    /* ---------- 内联编辑 ---------- */
+    setupEditing() {
+      const selector = '.tblock,.brush-block,.brush-title,.cover-title,.cover-pre,.cover-sub,.cover-meta,.s7-title,.s20-sign,.s20-credit,.kicker,.s2-tag,.s8-caption,.s11-caption,.s15-caption,.s19-credit,.s12-credit,.s5-credit,.s16-caption,.s18-credit,.s17-caption,.s9-tag,.s7-foot,.s10-sub';
+      this.editTargets = [];
+      try { this.editStore = JSON.parse(localStorage.getItem(this.EDIT_KEY) || '{}') || {}; } catch (err) { this.editStore = {}; }
+      this.slides.forEach((slide, si) => {
+        const sid = slide.id || ('s' + (si + 1));
+        slide.querySelectorAll(selector).forEach((el, ti) => {
+          const key = `${sid}:${ti}`;
+          el.dataset.editKey = key;
+          this.editTargets.push(el);
+          if (Object.prototype.hasOwnProperty.call(this.editStore, key)) {
+            el.innerHTML = this.editStore[key];
+          }
+          el.addEventListener('input', () => {
+            this.editStore[key] = el.innerHTML;
+            this.persistEdits();
+            this.showEditStatus('已自动保存到本机');
+          });
+        });
+      });
+    }
+
+    persistEdits() {
+      try { localStorage.setItem(this.EDIT_KEY, JSON.stringify(this.editStore)); } catch (err) {}
+    }
+
+    showEditStatus(text, hideAfter = 2300) {
+      const st = document.getElementById('editStatus');
+      if (!st) return;
+      st.textContent = text;
+      st.classList.add('show');
+      clearTimeout(this._statusTimer);
+      this._statusTimer = setTimeout(() => st.classList.remove('show'), hideAfter);
+    }
+
+    toggleEdit() {
+      this.editing = !this.editing;
+      this.autoPlay = false;
+      if (this.editing) {
+        // 停在当前页，保持可编辑
+        this.manualStart = performance.now() - Math.max(this.manualElapsed, 3.2) * 1000;
+        this.manualElapsed = Math.max(this.manualElapsed, 3.2);
+        if (this.prevIndex !== null) { this.slides[this.prevIndex].classList.remove('leaving'); this.prevIndex = null; }
+      }
+      this.editTargets.forEach(el => {
+        if (this.editing) {
+          el.setAttribute('contenteditable', 'plaintext-only');
+        } else {
+          el.removeAttribute('contenteditable');
+        }
+      });
+      this.slides.forEach(s => s.classList.toggle('editing', this.editing));
+      if (this.editToggle) this.editToggle.classList.toggle('active', this.editing);
+      if (this.editToggle) this.editToggle.classList.toggle('show', this.editing);
+      this.showEditStatus(this.editing ? '编辑中：点击任意文字修改，自动保存到本机' : '编辑已保存到本机', this.editing ? 4200 : 2400);
+      if (this.editing && !this.autoPlay) this.renderManualAt(this.manualElapsed);
+      this.updateButtons();
+    }
+
+    saveHtmlCopy() {
+      try {
+        const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = '见字如面_家书演示_编辑副本.html';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        this.showEditStatus('已生成可独立使用的编辑副本，可直接转发');
+      } catch (err) { this.showEditStatus('当前浏览器不支持直接保存副本'); }
+    }
+  }
+
+  /* ---------- 启动 ---------- */
+  const start = () => {
+    if (!document.fonts || !document.fonts.ready) {
+      window.deck = new SlidePresentation();
+    } else {
+      Promise.race([document.fonts.ready, new Promise(res => setTimeout(res, 2200))]).then(() => {
+        window.deck = new SlidePresentation();
+      });
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+
+  /* 调试 / 静态校验用：时间轴准确跳转（不影响正常放映） */
+  window.__seek = tAbs => {
+    const d = window.deck; if (!d) return;
+    d.autoPlay = false;
+    d.prevIndex = null;
+    const idx = d.indexAt(tAbs);
+    d.currentIndex = idx;
+    const e = Math.max(0, tAbs - d.timeline[idx].start);
+    d.autoPlayBaseT = tAbs; d.autoPlayBaseWall = performance.now();
+    d.manualElapsed = e; d.manualStart = performance.now() - e * 1000;
+    if (idx > 0 && e < d.timeline[idx].enter) d.prevIndex = idx - 1;
+    d.frozen = true;
+    d.renderManualAt(e);
+    d.updateButtons();
+  };
+  window.__resume = () => {
+    const d = window.deck; if (!d) return;
+    d.frozen = false;
+    d.manualStart = performance.now() - d.manualElapsed * 1000;
+  };
+  window.__timeline = () => window.deck ? ({ timeline: window.deck.timeline, total: window.deck.total }) : null;
+  window.__advance = (tAbs) => window.__seek(tAbs);
+})();
+
+/* ============================================================
+   展信安 · 公开阅读版 front-of-house
+   One gesture opens the letter and starts the music. No editor,
+   no autoplay, no downloads. The 20-page text is untouched.
+   ============================================================ */
+(() => {
+  'use strict';
+
+  const init = () => {
+    const deck = window.deck;
+    if (!deck) return;
+    const gate = document.getElementById('letterGate');
+    const env = document.getElementById('openEnvelope');
+    const hint = document.getElementById('gateHint');
+    const audio = document.getElementById('bgm');
+    const musicBtn = document.getElementById('btnMusic');
+    const opening = document.getElementById('openingLine');
+
+    if (!gate || !env || !audio) return;
+
+    // A reading copy, not an editor. Neutralise the authoring tools.
+    deck.toggleEdit = function () {};
+    deck.toggleAutoplay = function () {};
+    deck.autoPlay = false;
+    deck.frozen = true;                 // the lanterns wait behind the envelope
+    if (deck.controls) deck.controls.setAttribute('aria-label', '阅读控制');
+    const auto = document.getElementById('btnAuto');
+    if (auto) auto.setAttribute('aria-hidden', 'true');
+    document.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+
+    let opened = false;
+    let musicWanted = true;
+    audio.loop = true;
+    audio.volume = 0.62;
+    audio.preload = 'metadata';
+
+    const setMusicLabel = () => {
+      if (!musicBtn) return;
+      const playing = !audio.paused;
+      musicBtn.classList.toggle('muted', !playing);
+      musicBtn.setAttribute('aria-pressed', String(playing));
+      musicBtn.setAttribute('aria-label', playing ? '关闭背景音乐' : '播放背景音乐');
+    };
+
+    if (musicBtn) {
+      musicBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (audio.paused) {
+          musicWanted = true;
+          const p = audio.play();
+          if (p && p.catch) p.catch(() => setMusicLabel());
+        } else {
+          musicWanted = false;
+          audio.pause();
+        }
+        setMusicLabel();
+      });
+      audio.addEventListener('play', setMusicLabel);
+      audio.addEventListener('pause', setMusicLabel);
+      audio.addEventListener('error', () => {
+        if (musicBtn) musicBtn.setAttribute('title', '音乐暂时无法播放');
+      });
+      setMusicLabel();
+    }
+
+    const fadeInMusic = () => {
+      if (!musicWanted) return;
+      // Called synchronously inside the opening gesture so iOS/WeChat allow it.
+      try { audio.volume = 0.04; } catch (err) {}
+      let p;
+      try { p = audio.play(); } catch (err) {}
+      if (p && p.then) p.then(setMusicLabel).catch(() => setMusicLabel());
+      let v = 0.04;
+      const target = 0.62;
+      clearInterval(fadeInMusic._t);
+      fadeInMusic._t = setInterval(() => {
+        if (audio.paused || v >= target) { clearInterval(fadeInMusic._t); return; }
+        v = Math.min(target, v + 0.035);
+        try { audio.volume = v; } catch (err) {}
+      }, 55);
+    };
+
+    const openLetter = () => {
+      if (opened) return;
+      opened = true;
+      gate.classList.add('opening');
+      fadeInMusic();
+      if (opening) opening.textContent = '展信安';
+      // let the envelope lose its flap; then begin the title-page motion
+      setTimeout(() => {
+        document.body.classList.add('letter-open');
+        deck.frozen = false;
+        deck.goTo(0, true);
+        deck.showControls();
+      }, 1350);
+      setTimeout(() => {
+        gate.setAttribute('aria-hidden', 'true');
+        gate.style.display = 'none';
+      }, 2250);
+    };
+
+    env.addEventListener('click', openLetter);
+    env.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); }
+    });
+    if (hint) hint.addEventListener('click', openLetter);
+
+    // Don't let the envelope drift behind a reduced-motion preference.
+    const mm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mm && mm.matches) {
+      gate.classList.add('reduced');
+      if (opening) opening.textContent = '展信安';
+    }
+
+    // Preload just the first image so the first flip after opening is clean.
+    const first = new Image();
+    first.src = 'assets/img/cover_lantern_sea.jpg';
+
+    // Expose a tiny debugging hook for the build's automated checks.
+    window.__letter = { open: openLetter, get opened() { return opened; }, audio };
+  };
+
+  const boot = () => {
+    if (!window.deck) { setTimeout(boot, 50); return; }
+    init();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>
