@@ -2044,10 +2044,12 @@ html.force-landscape .rotate-toggle{top:max(12px,env(safe-area-inset-left,0px));
   function load(img){
     if(img.dataset.loaded) return;
     img.dataset.loaded='1';
-    img.addEventListener('load',function(){show(img);},{once:true});
+    var poll=setInterval(function(){ if(img.naturalWidth>0){ show(img); clearInterval(poll); } }, 250);
+    img.addEventListener('load',function(){clearInterval(poll);show(img);},{once:true});
+    img.addEventListener('error',function(){clearInterval(poll);},{once:true});
     if(img.dataset.sizes) img.sizes=img.dataset.sizes;
     img.srcset=img.dataset.srcset; img.src=img.dataset.src;
-    if(img.complete && img.naturalWidth>0) show(img);
+    if(img.naturalWidth>0) show(img);
   }
   var slides=[].slice.call(document.querySelectorAll('.slide'));
   var last=[-1,-1];
