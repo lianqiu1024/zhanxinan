@@ -26,14 +26,16 @@
 8. 回信：信我读了，也读懂了 → 从今往后 → 往这个方向走
 9. 春信已临 → 终幕：这封回信，请您收下。
 
-## 两份照片的处理
+## 家人照片与隐私处理
 
 - **大伯肖像**：使用家人提供的原照，裁去右侧汽车和墙上标语，经 AI 抠像后与一张 Pexels 红灯笼照片合成深色暖调背景，用于“喜事的来处”。被裁下的原图区域与未合成版本都另行保留，没有上传到这个公开仓库；日后若要换回真实场景，重新裁切原照即可。
 - **全家福**：使用家人提供的合影。公开版本对背景生日横幅、两侧红对联上可辨认的姓名、生日与祝福语做了马赛克 + 模糊处理，人物本身未改。原图没有上传；如家人不希望公开，删除本仓库或在 Settings 中下线 Pages 即可。
+- **课堂上的我**（“文字的分量”“从今往后”）：原照由本人提供。两页分别从同一张照片裁出：一页保留课本、笔记与教室氛围，一页取近一些的校服肖像；背景中的同学未被标注身份，原图没有上传。
+- **父亲与三位姑妈**（“最好的礼物”“往这个方向走”）：原照由家人提供。公开版本只用裁去顶部 LED 电话横幅、右侧广告与左下角时间水印后的合影，四个人完整保留，以暖酒红底、象牙色细边装裱；两页使用了同一张合影的不同画幅。原图没有上传。
 
 ## 图片素材与署名
 
-除大伯肖像和全家福由家人提供外，其余图片来自 [Pexels](https://www.pexels.com/license/)（Pexels License，可免费使用，不强制署名；这里仍逐张注明作者，方便日后换图）。大伯肖像的背景亦来自下表中的“红灯笼”。
+除大伯肖像、全家福、课堂照和父亲与三位姑妈的合影由家人提供外，其余图片来自 [Pexels](https://www.pexels.com/license/)（Pexels License，可免费使用，不强制署名；这里仍逐张注明作者，方便日后换图）。大伯肖像的背景亦来自下表中的“红灯笼”。
 
 | 用途 | 文件 | 摄影者 | 来源 |
 |---|---|---|---|
@@ -42,16 +44,12 @@
 | 信笺墨迹 | letter_ink.jpg | Paul Bill | [Pexels #37670378](https://www.pexels.com/photo/37670378/) |
 | 书案笔墨 | brush_scroll.jpg | Feng Zou | [Pexels #6156193](https://www.pexels.com/photo/6156193/) |
 | 台灯与书 | study_lamp.jpg | Yury Rymko | [Pexels #2168382](https://www.pexels.com/photo/2168382/) |
-| 手作灯笼 | lantern_craft.jpg | Kevin Malik | [Pexels #9016177](https://www.pexels.com/photo/9016177/) |
-| 奶奶与红包 | grandma_envelope.jpg | Angela Roma | [Pexels #7363703](https://www.pexels.com/photo/7363703/) |
 | 福字灯笼 | lantern_fu.jpg | Ricky Kwong | [Pexels #36187968](https://www.pexels.com/photo/36187968/) |
 | 红包与红梅 | envelope_blossom.jpg | Angela Roma | [Pexels #7363776](https://www.pexels.com/photo/7363776/) |
-| 读书的女孩 | student_reading.jpg | Hồng Quang Official | [Pexels #35869226](https://www.pexels.com/photo/35869226/) |
-| 携手编织的老人 | elderly_couple.jpg | Nam Tran | [Pexels #35990344](https://www.pexels.com/photo/35990344/) |
 | 红梅报春 | plum_blossom.jpg | Cheng Shi Song | [Pexels #36161384](https://www.pexels.com/photo/36161384/) |
 | 烟花终幕 | fireworks.jpg | Shuaizhi Tian | [Pexels #30442697](https://www.pexels.com/photo/30442697/) |
 
-`gate_bg.jpg` 是 `cover_lantern_sea.jpg` 的压暗模糊版本；`uncle_portrait_lantern.jpg` 是家人原照抠像后与 `opening_lanterns.jpg` 的合成图。
+`gate_bg.jpg` 是 `cover_lantern_sea.jpg` 的压暗模糊版本；`uncle_portrait_lantern.jpg` 是家人原照抠像后与 `opening_lanterns.jpg` 的合成图。`family_father_aunts_s12.jpg` 与 `family_father_aunts_s18.jpg` 是同一张家人合影的两种装裱画幅；原始照片和未采用的照片都只保留在本地，不在本仓库中。
 
 ## 音乐与字体
 
