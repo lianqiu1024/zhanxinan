@@ -2032,6 +2032,14 @@ html.force-landscape .rotate-toggle{top:max(12px,env(safe-area-inset-left,0px));
 (function(){
   'use strict';
   var lazy=[].slice.call(document.querySelectorAll('img[data-srcset]'));
+  lazy.forEach(function(img){
+    var p=img.parentElement;
+    if(p && img.style.backgroundImage){
+      p.style.backgroundImage=img.style.backgroundImage;
+      p.style.backgroundSize='cover'; p.style.backgroundPosition='center'; p.style.backgroundRepeat='no-repeat';
+      img.style.backgroundImage='none'; img.style.opacity='0'; img.style.transition='opacity .45s ease';
+    }
+  });
   function load(img){
     if(img.dataset.loaded) return;
     img.dataset.loaded='1';
